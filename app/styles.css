@@ -143,3 +143,37 @@ footer a { overflow-wrap: anywhere; }
 @media (max-width: 760px) {
   .about-intro { grid-template-columns: 1fr; }
 }
+
+.about-story { display: grid; grid-template-columns: 1.1fr 1fr; align-items: start; gap: clamp(1.5rem, 4vw, 4.5rem); }
+.about-story p + p { margin-top: .9rem; }
+.about-story aside { background: var(--white); padding: clamp(1.25rem, 2.6vw, 2rem); border-left: 4px solid var(--gold); }
+.about-milestones { list-style: none; margin: .8rem 0 0; padding: 0; }
+.about-milestones li { padding-block: .7rem; }
+.about-milestones li + li { margin: 0; border-top: 1px solid #cdd8d1; }
+.about-milestones span { display: block; color: var(--muted); }
+.about-direction { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.about-direction article { background: var(--sage); padding: clamp(1.25rem, 2.6vw, 2rem); border-radius: 4px; }
+.about-direction p { margin-top: .65rem; }
+.about-direction dl { margin: .65rem 0 0; }
+.about-direction dl div + div { margin-top: .6rem; }
+.about-direction dt { font-weight: 700; }
+.about-direction dd { margin: 0; color: var(--muted); }
+.about-media { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(1.5rem, 4vw, 4.5rem); margin-top: 1.5rem; align-items: start; }
+.about-videos { display: grid; gap: 1.5rem; }
+.about-videos article, .about-slideshow { min-width: 0; }
+.about-videos h3, .about-slideshow h3 { font-size: clamp(1.35rem, 2.2vw, 2rem); margin-bottom: .65rem; }
+.about-videos video, .about-slide-image { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--deep); border-radius: 4px; }
+.about-videos video { object-fit: cover; }
+.about-videos details { margin-top: .6rem; }
+.about-videos summary { color: var(--emerald); cursor: pointer; font-weight: 700; }
+.about-videos details p { margin-top: .5rem; }
+.about-slide-image { position: relative; overflow: hidden; }
+.about-slide-image img { object-fit: cover; }
+.about-slideshow figcaption { margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+.about-slide-controls { display: flex; gap: .7rem; margin-top: .75rem; }
+.about-slide-controls button { min-height: 44px; padding: .45rem .9rem; border: 1px solid var(--emerald); border-radius: 3px; background: var(--white); color: var(--emerald); font-weight: 700; cursor: pointer; }
+.about-slide-controls button:hover { background: var(--sage); }
+
+@media (max-width: 760px) {
+  .about-story, .about-direction, .about-media { grid-template-columns: 1fr; }
+}
