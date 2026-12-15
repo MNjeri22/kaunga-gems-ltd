@@ -124,3 +124,22 @@ footer a { overflow-wrap: anywhere; }
   .business-grid, .split, .gold-inquiries { grid-template-columns: 1fr; }
   .split { gap: 2rem; }
 }
+
+.about-intro { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); }
+.about-intro h1 { color: var(--deep); text-wrap: pretty; }
+.about-intro .eyebrow { color: var(--emerald); }
+.about-intro .intro { max-width: 49ch; }
+.about-intro .button { margin-top: 1.4rem; }
+.about-visual img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 4px; }
+.about-visual figcaption { margin-top: .45rem; color: var(--muted); font-size: .8rem; }
+.about-details .person { color: var(--deep); margin-top: 1rem; }
+.about-details .person + p { margin-top: .05rem; color: var(--muted); }
+.about-locations { padding: 0; margin: 1rem 0 0; list-style: none; }
+.about-locations li { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; border-bottom: 1px solid #cdd8d1; padding-block: .55rem; }
+.about-locations span { color: var(--muted); }
+.about-partner-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.about-partner-actions .button, .about-partner-actions .arrow-link { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .about-intro { grid-template-columns: 1fr; }
+}

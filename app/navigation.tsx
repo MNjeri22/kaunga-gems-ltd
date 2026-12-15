@@ -1,18 +1,20 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const entries = [
   ["Home", "/"],
-  ["About", "#about"],
-  ["Gemstones", "#gemstones"],
-  ["Gold", "#gold"],
-  ["Investor Relations", "#investors"],
-  ["Media", "#media"],
+  ["About", "/about"],
+  ["Gemstones", "/#gemstones"],
+  ["Gold", "/#gold"],
+  ["Investor Relations", "/#investors"],
+  ["Media", "/#media"],
   ["Contact", "#contact"],
 ];
 
 export default function Navigation() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -40,7 +42,7 @@ export default function Navigation() {
       </button>
       <nav id="primary-navigation" aria-label="Main navigation" data-open={open}>
         {entries.map(([label, href]) => (
-          <a key={href} href={href} aria-current={href === "/" ? "page" : undefined}
+          <a key={href} href={href} aria-current={href === pathname ? "page" : undefined}
             onClick={() => setOpen(false)}>{label}</a>
         ))}
       </nav>
