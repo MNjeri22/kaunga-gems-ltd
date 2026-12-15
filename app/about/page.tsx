@@ -1,3 +1,4 @@
+import { sitePath } from "../site-path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { companyName, contact, locations, managingDirector } from "../company";
@@ -25,7 +26,7 @@ export default function About() {
           <a className="button gold-button" href="#contact">Contact our team</a>
         </div>
         <figure className="about-visual">
-          <Image src="/gemstone-and-gold.webp" alt="Illustration of a faceted green gemstone and gold nuggets" width={750} height={500} sizes="(max-width: 760px) 100vw, 48vw" priority />
+          <Image src={sitePath("/gemstone-and-gold.webp")} alt="Illustration of a faceted green gemstone and gold nuggets" width={750} height={500} sizes="(max-width: 760px) 100vw, 48vw" priority />
           <figcaption>Gemstone and gold illustration</figcaption>
         </figure>
       </section>
@@ -77,12 +78,12 @@ export default function About() {
             <article className="business-card">
               <h3>Gemstone trading</h3>
               <p>Buyers can contact us to discuss the gemstones they’re looking for, including quantity and specifications.</p>
-              <a className="arrow-link" href="/#gemstones">Explore gemstones <span aria-hidden="true">→</span></a>
+              <a className="arrow-link" href={sitePath("/#gemstones")}>Explore gemstones <span aria-hidden="true">→</span></a>
             </article>
             <article className="business-card">
               <h3>Gold business</h3>
               <p>We welcome purchase and supply inquiries, quotation requests and proposals involving gold.</p>
-              <a className="arrow-link" href="/#gold">Explore gold business <span aria-hidden="true">→</span></a>
+              <a className="arrow-link" href={sitePath("/#gold")}>Explore gold business <span aria-hidden="true">→</span></a>
             </article>
           </div>
         </div>
@@ -119,7 +120,7 @@ export default function About() {
           </div>
           <div className="about-partner-actions">
             <a className="button gold-button" href={contact("Commercial partnership inquiry")}>Discuss a partnership</a>
-            <a className="arrow-link" href="/#investors">Explore investor relations <span aria-hidden="true">→</span></a>
+            <a className="arrow-link" href={sitePath("/#investors")}>Explore investor relations <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>

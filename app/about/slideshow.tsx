@@ -1,5 +1,6 @@
 "use client";
 
+import { sitePath } from "../site-path";
 import Image from "next/image";
 import { useState } from "react";
 
@@ -22,7 +23,7 @@ export default function Slideshow() {
       <h3 id="about-slideshow-heading">Gemstones and gold in pictures</h3>
       <figure>
         <div className="about-slide-image">
-          <Image src={slide.src} alt={slide.alt} fill sizes="(max-width: 760px) 100vw, 48vw" />
+          <Image src={sitePath(slide.src)} alt={slide.alt} fill sizes="(max-width: 760px) 100vw, 48vw" />
         </div>
         <figcaption aria-live="polite">{slide.label} · Illustrative image · {index + 1} of {slides.length}</figcaption>
       </figure>

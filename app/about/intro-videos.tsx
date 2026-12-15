@@ -1,3 +1,4 @@
+import { sitePath } from "../site-path";
 const videos = [
   {
     title: "Meet Kaunga & Son Gems Limited",
@@ -29,9 +30,9 @@ export default function IntroVideos() {
       {videos.map((video) => (
         <article key={video.source}>
           <h3>{video.title}</h3>
-          <video controls playsInline preload="none" poster={video.poster} aria-label={video.title}>
-            <source src={video.source} type="video/mp4" />
-            <a href={video.source}>Download the video</a>
+          <video controls playsInline preload="none" poster={sitePath(video.poster)} aria-label={video.title}>
+            <source src={sitePath(video.source)} type="video/mp4" />
+            <a href={sitePath(video.source)}>Download the video</a>
           </video>
           <details>
             <summary>Read video transcript</summary>
