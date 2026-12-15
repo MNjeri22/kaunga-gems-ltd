@@ -1,11 +1,12 @@
 "use client";
 
+import { sitePath } from "./site-path";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 const entries = [
   ["Home", "/"],
-  ["About", "/about"],
+  ["About", "/about/"],
   ["Gemstones", "/#gemstones"],
   ["Gold", "/#gold"],
   ["Investor Relations", "/#investors"],
@@ -42,7 +43,7 @@ export default function Navigation() {
       </button>
       <nav id="primary-navigation" aria-label="Main navigation" data-open={open}>
         {entries.map(([label, href]) => (
-          <a key={href} href={href} aria-current={href === pathname ? "page" : undefined}
+          <a key={href} href={sitePath(href)} aria-current={href.replace(/\/$/, "") === pathname.replace(/\/$/, "") ? "page" : undefined}
             onClick={() => setOpen(false)}>{label}</a>
         ))}
       </nav>

@@ -1,3 +1,4 @@
+import { sitePath } from "./site-path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { companyName, email, phoneNumbers } from "./company";
@@ -20,8 +21,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-header">
           <div className="shell header-inner">
-            <a href="/" aria-label={companyName + " home"}>
-              <Image src="/kaunga-wordmark.webp" alt={companyName} width={126} height={88} priority />
+            <a href={sitePath("/")} aria-label={companyName + " home"}>
+              <Image src={sitePath("/kaunga-wordmark.webp")} alt={companyName} width={126} height={88} priority />
             </a>
             <Navigation />
           </div>

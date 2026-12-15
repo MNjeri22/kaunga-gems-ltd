@@ -1,3 +1,4 @@
+import { sitePath } from "./site-path";
 import Image from "next/image";
 import { contact, locations, managingDirector } from "./company";
 
@@ -21,14 +22,14 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-visual">
-          <Image src="/gemstone-and-gold.webp" alt="Illustration of a faceted green gemstone beside gold nuggets" fill sizes="(max-width: 760px) 100vw, 50vw" priority />
+          <Image src={sitePath("/gemstone-and-gold.webp")} alt="Illustration of a faceted green gemstone beside gold nuggets" fill sizes="(max-width: 760px) 100vw, 50vw" priority />
         </div>
       </section>
 
       <section className="shell section" id="about" aria-labelledby="about-title">
         <h2 id="about-title">Gemstone trading and gold business</h2>
         <p className="intro">Commercial inquiries for buyers, suppliers, investors and strategic partners in Kenya and internationally.</p>
-        <a className="arrow-link" href="/about">About our company <span aria-hidden="true">→</span></a>
+        <a className="arrow-link" href={sitePath("/about/")}>About our company <span aria-hidden="true">→</span></a>
 
         <div className="business-grid">
           <article id="gemstones" className="business-card">
@@ -82,11 +83,11 @@ export default function Home() {
         <h2 id="media-title">Gemstones &amp; gold in focus</h2>
         <div className="business-grid media-grid">
           <figure>
-            <Image src="/gemstone.webp" width={530} height={410} sizes="(max-width: 760px) 100vw, 50vw" alt="Illustration of a faceted green gemstone" />
+            <Image src={sitePath("/gemstone.webp")} width={530} height={410} sizes="(max-width: 760px) 100vw, 50vw" alt="Illustration of a faceted green gemstone" />
             <figcaption>Gemstone illustration</figcaption>
           </figure>
           <figure>
-            <Image src="/gold.webp" width={530} height={410} sizes="(max-width: 760px) 100vw, 50vw" alt="Illustration of gold nuggets" />
+            <Image src={sitePath("/gold.webp")} width={530} height={410} sizes="(max-width: 760px) 100vw, 50vw" alt="Illustration of gold nuggets" />
             <figcaption>Gold illustration</figcaption>
           </figure>
         </div>
