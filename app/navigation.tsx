@@ -1,0 +1,47 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+const entries = [
+  ["About", "#about"],
+  ["Gemstones", "#gemstones"],
+  ["Gold", "#gold"],
+  ["Investor Relations", "#investors"],
+  ["Media", "#media"],
+  ["Contact", "#contact"],
+];
+
+export default function Navigation() {
+  const [open, setOpen] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggle.current?.focus();
+      }
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
+  return (
+    <>
+      <button ref={toggle} className="menu-toggle" type="button"
+        aria-label={open ? "Close navigation" : "Open navigation"}
+        aria-controls="primary-navigation" aria-expanded={open}
+        onClick={() => setOpen(!open)}>
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+        <span aria-hidden="true" />
+      </button>
+      <nav id="primary-navigation" aria-label="Main navigation" data-open={open}>
+        {entries.map(([label, href]) => (
+          <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+        ))}
+      </nav>
+    </>
+  );
+}
