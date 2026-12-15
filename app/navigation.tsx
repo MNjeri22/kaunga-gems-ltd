@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 const entries = [
+  ["Home", "/"],
   ["About", "#about"],
   ["Gemstones", "#gemstones"],
   ["Gold", "#gold"],
@@ -39,7 +40,8 @@ export default function Navigation() {
       </button>
       <nav id="primary-navigation" aria-label="Main navigation" data-open={open}>
         {entries.map(([label, href]) => (
-          <a key={href} href={href} onClick={() => setOpen(false)}>{label}</a>
+          <a key={href} href={href} aria-current={href === "/" ? "page" : undefined}
+            onClick={() => setOpen(false)}>{label}</a>
         ))}
       </nav>
     </>
