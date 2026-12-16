@@ -1,7 +1,8 @@
 import { sitePath } from "./site-path";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { companyName, email, phoneNumbers } from "./company";
+import { companyName } from "./company";
+import Footer from "./footer";
 import Navigation from "./navigation";
 import "./styles.css";
 
@@ -30,18 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
         {children}
 
-        <footer id="contact">
-          <div className="shell section split">
-            <div>
-              <h2>Contact our team</h2>
-              <p>{companyName}</p>
-              <a href={"mailto:" + email}>{email}</a>
-            </div>
-            <ul className="contact-list" aria-label="Company telephone numbers">
-              {phoneNumbers.map(([label, value]) => <li key={value}><a href={"tel:" + value}>{label}</a></li>)}
-            </ul>
-          </div>
-        </footer>
+        <Footer />
       </body>
     </html>
   );

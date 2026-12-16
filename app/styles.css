@@ -89,10 +89,49 @@ button { font: inherit; }
 .media-grid figcaption { color: var(--muted); font-size: .88rem; margin-top: .5rem; }
 .company-band { background: var(--paper); }
 .person { font-size: 1.24rem; font-weight: 700; }
-.location-list, .contact-list { list-style: none; padding: 0; margin: .7rem 0 0; }
+.location-list { list-style: none; padding: 0; margin: .7rem 0 0; }
 li + li { margin-top: .4rem; }
-footer { background: var(--deep); color: var(--white); }
-footer a { overflow-wrap: anywhere; }
+.site-footer {
+  color: var(--white);
+  background: radial-gradient(ellipse at 52% 100%, #105044 0%, transparent 64%), #062d25;
+  border-top: 2px solid #ba8b48;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: .9fr 1.18fr .9fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.6rem, 5vw, 4.6rem) clamp(2rem, 4vw, 3.25rem);
+}
+.site-footer h2 { color: #ffdc9e; font-size: clamp(1.42rem, 2.4vw, 2rem); margin-bottom: 1rem; }
+.site-footer address { font-style: normal; }
+.footer-list { list-style: none; margin: 0; padding: 0; }
+.footer-list li + li { margin-top: .55rem; }
+.footer-list a {
+  display: inline-block;
+  padding-block: .15rem;
+  color: #e9f2ed;
+  text-decoration-color: transparent;
+  overflow-wrap: anywhere;
+}
+.footer-list a:hover, .footer-list a:focus-visible { color: #ffdc9e; text-decoration-color: currentColor; }
+.footer-locations li + li { margin-top: .95rem; }
+.footer-locations strong, .footer-locations span { display: block; }
+.footer-locations span { color: #cfe0d7; }
+.footer-brand {
+  display: grid;
+  justify-items: center;
+  gap: .95rem;
+  padding-block: 1.7rem 1.45rem;
+  border-top: 1px solid #d8ae6970;
+  text-align: center;
+}
+.footer-brand a { display: block; background: var(--white); border: 1px solid #d8ae69; border-radius: 4px; padding: .22rem .42rem; }
+.footer-brand img { height: auto; }
+.footer-brand p { color: #cfe0d7; font-size: .85rem; }
+
+@media (max-width: 760px) {
+  .footer-grid { grid-template-columns: 1fr; }
+}
 
 @media (min-width: 1456px) {
   .hero-inner { width: 100%; }
