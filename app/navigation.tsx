@@ -4,15 +4,7 @@ import { sitePath } from "./site-path";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
-const entries = [
-  ["Home", "/"],
-  ["About", "/about/"],
-  ["Gemstones", "/#gemstones"],
-  ["Gold", "/#gold"],
-  ["Investor Relations", "/#investors"],
-  ["Media", "/#media"],
-  ["Contact", "#contact"],
-];
+import { navigationLinks } from "./opportunities";
 
 export default function Navigation() {
   const pathname = usePathname();
@@ -42,7 +34,7 @@ export default function Navigation() {
         <span aria-hidden="true" />
       </button>
       <nav id="primary-navigation" aria-label="Main navigation" data-open={open}>
-        {entries.map(([label, href]) => (
+        {navigationLinks.map(([label, href]) => (
           <a key={href} href={sitePath(href)} aria-current={href.replace(/\/$/, "") === pathname.replace(/\/$/, "") ? "page" : undefined}
             onClick={() => setOpen(false)}>{label}</a>
         ))}
