@@ -42,7 +42,16 @@ type Listing = {
   availability: "Available" | "Under enquiry" | "Sold";
 };
 
-const publishedListings: readonly Listing[] = publishedCatalogue.listings;
+function isListing(value: unknown): value is Listing {
+  if (!value || typeof value !== "object") return false;
+  const listing = value as Partial<Listing>;
+  return (listing.material === "gold" || listing.material === "gemstones")
+    && (listing.availability === "Available" || listing.availability === "Under enquiry" || listing.availability === "Sold")
+    && [listing.id, listing.name, listing.form, listing.origin, listing.quantity, listing.specification]
+      .every((field) => typeof field === "string" && field.trim().length > 0);
+}
+
+const publishedListings = (publishedCatalogue.listings as unknown[]).filter(isListing);
 
 export default function Marketplace() {
   const [selected, setSelected] = useState<(typeof tradeOptions)[number]>();
