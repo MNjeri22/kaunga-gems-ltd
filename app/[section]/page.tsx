@@ -5,6 +5,7 @@ import IntroVideos from "../about/intro-videos";
 import Slideshow from "../about/slideshow";
 import { companyName, email, locations, phoneNumbers } from "../company";
 import EnquiryForm from "../enquiry-form";
+import Marketplace from "../marketplace";
 import { sitePath } from "../site-path";
 
 type Card = { title: string; text: string; href?: string; action?: string };
@@ -16,8 +17,8 @@ const pages: Record<string, Page> = {
     lead: "One starting point for gold buyers, suppliers, investors and project partners.",
     image: "/gold.webp",
     cards: [
-      { title: "Buy gold", text: "Share your target quantity, form, purity, destination and delivery requirements.", href: "/contact/#gold-buy", action: "Send a Purchase Enquiry" },
-      { title: "Supply gold", text: "Introduce your company and describe your available supply, origin and supporting documents.", href: "/contact/#gold-supply", action: "Send a Supply Enquiry" },
+      { title: "Buy gold", text: "Share your target quantity, form, purity, destination and delivery requirements.", href: "/suppliers-buyers/#gold-buy", action: "Send a Purchase Enquiry" },
+      { title: "Supply gold", text: "Introduce your company and describe your available supply, origin and supporting documents.", href: "/suppliers-buyers/#gold-supply", action: "Send a Supply Enquiry" },
       { title: "Invest or finance", text: "Describe your capital range, preferred geography and investment structure, including trading finance or exploration interests.", href: "/contact/#gold-investment", action: "Submit an Investment Proposal" },
       { title: "Propose a project or joint venture", text: "Share the project location, current stage and the commercial relationship you are seeking.", href: "/contact/#partnership", action: "Propose a Partnership" },
     ],
@@ -28,8 +29,8 @@ const pages: Record<string, Page> = {
     lead: "Source gemstones or introduce your stock for commercial review. We welcome international enquiries for rough and polished material.",
     image: "/gemstone.webp",
     cards: [
-      { title: "Buyer sourcing and RFQs", text: "Specify the gemstone, form, weight, colour, treatment requirements, destination and delivery timing.", href: "/contact/#gem-buy", action: "I Want to Buy Gemstones" },
-      { title: "Seller and wholesale enquiries", text: "Tell us what you sell, the quantity available and what origin, treatment or laboratory documentation you can provide.", href: "/contact/#gem-sell", action: "I Want to Sell Gemstones" },
+      { title: "Buyer sourcing and RFQs", text: "Specify the gemstone, form, weight, colour, treatment requirements, destination and delivery timing.", href: "/suppliers-buyers/#gem-buy", action: "I Want to Buy Gemstones" },
+      { title: "Seller and wholesale enquiries", text: "Tell us what you sell, the quantity available and what origin, treatment or laboratory documentation you can provide.", href: "/suppliers-buyers/#gem-sell", action: "I Want to Sell Gemstones" },
       { title: "Catalogue and availability", text: "Ask about stones such as tanzanite, sapphire, ruby or emerald. We discuss current availability and any supporting reports in response to your requirements." },
     ],
     note: "The imagery illustrates gemstone types and forms. Request a quote for current supply and stone specifications.",
@@ -45,14 +46,9 @@ const pages: Record<string, Page> = {
     note: "These are enquiry pathways. Each proposal requires its own review. No investment return is guaranteed.",
   },
   "suppliers-buyers": {
-    title: "Suppliers & Buyers",
-    lead: "Use the right enquiry for what you need to buy or can supply. Include a company name and business contact so we can follow up.",
-    cards: [
-      { title: "Gold buyers", text: "Send your purchase specifications, required quantity and destination.", href: "/contact/#gold-buy", action: "Send Purchase Requirements" },
-      { title: "Gold suppliers", text: "Introduce your business, available quantity and proposed terms.", href: "/contact/#gold-supply", action: "Introduce Your Supply" },
-      { title: "Gemstone buyers", text: "Request a sourcing review or quotation for individual stones or wholesale lots.", href: "/contact/#gem-buy", action: "Request a Quote" },
-      { title: "Gemstone sellers", text: "Share details of rough or polished stock and any available documentation.", href: "/contact/#gem-sell", action: "Introduce Your Gemstones" },
-    ],
+    title: "Gold & Gemstone Marketplace",
+    lead: "Submit buying requirements or introduce your supply to Kaunga & Son Gems Limited. Our team reviews businesses and trade documentation before publishing a listing.",
+    image: "/gemstone-and-gold.webp",
   },
   partnerships: {
     title: "Strategic Partnerships",
@@ -124,6 +120,7 @@ export default async function OpportunityPage({ params }: Props) {
           </div>
         )}
         {detail.note && <p className="resource-note">{detail.note}</p>}
+        {section === "suppliers-buyers" && <Marketplace />}
         {section === "media" && <div className="about-media"><IntroVideos /><Slideshow /></div>}
         {section === "contact" && (
           <div className="resource-contact">
