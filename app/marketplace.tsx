@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import EnquiryForm from "./enquiry-form";
+import publishedCatalogue from "./marketplace-catalogue.json";
 
 const tradeOptions = [
   {
@@ -41,9 +42,7 @@ type Listing = {
   availability: "Available" | "Under enquiry" | "Sold";
 };
 
-// Add only listings Kaunga has approved for public release. Keep identity and
-// supporting documents in the private review process.
-const publishedListings: readonly Listing[] = [];
+const publishedListings: readonly Listing[] = publishedCatalogue.listings;
 
 export default function Marketplace() {
   const [selected, setSelected] = useState<(typeof tradeOptions)[number]>();
@@ -94,7 +93,7 @@ export default function Marketplace() {
       <section className="market-listings" aria-labelledby="market-listings-title">
         <h2 id="market-listings-title">Approved listings</h2>
         {publishedListings.length === 0 ? (
-          <p>No listings have been approved for publication yet. You can still request a quote or submit your stock for review.</p>
+          <p>No listings have been published yet. You can still request a quote or submit stock for review.</p>
         ) : (
           <>
             <label className="market-filter">
