@@ -6,8 +6,8 @@ import Footer from "./footer";
 import Navigation from "./navigation";
 import "./styles.css";
 
-const title = companyName + " | Gemstones and Gold";
-const description = "Explore gemstone trading, gold business and commercial partnerships with Kaunga & Son Gems Limited in Kenya.";
+const title = companyName + " | Precious Resources. Global Opportunities.";
+const description = "Explore gold opportunities, global gemstone sourcing and strategic partnerships with Kaunga & Son Gems Limited in Kenya.";
 
 export const metadata: Metadata = {
   title,

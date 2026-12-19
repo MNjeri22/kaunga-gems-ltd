@@ -78,12 +78,12 @@ export default function About() {
             <article className="business-card">
               <h3>Gemstone trading</h3>
               <p>Buyers can contact us to discuss the gemstones they’re looking for, including quantity and specifications.</p>
-              <a className="arrow-link" href={sitePath("/#gemstones")}>Explore gemstones <span aria-hidden="true">→</span></a>
+              <a className="arrow-link" href={sitePath("/gemstones/")}>Explore gemstones <span aria-hidden="true">→</span></a>
             </article>
             <article className="business-card">
               <h3>Gold business</h3>
               <p>We welcome purchase and supply inquiries, quotation requests and proposals involving gold.</p>
-              <a className="arrow-link" href={sitePath("/#gold")}>Explore gold business <span aria-hidden="true">→</span></a>
+              <a className="arrow-link" href={sitePath("/gold/")}>Explore gold business <span aria-hidden="true">→</span></a>
             </article>
           </div>
         </div>
@@ -120,7 +120,7 @@ export default function About() {
           </div>
           <div className="about-partner-actions">
             <a className="button gold-button" href={contact("Commercial partnership inquiry")}>Discuss a partnership</a>
-            <a className="arrow-link" href={sitePath("/#investors")}>Explore investor relations <span aria-hidden="true">→</span></a>
+            <a className="arrow-link" href={sitePath("/investor-centre/")}>Explore investor relations <span aria-hidden="true">→</span></a>
           </div>
         </div>
       </section>

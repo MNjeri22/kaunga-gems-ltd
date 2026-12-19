@@ -5,10 +5,10 @@ import { sitePath } from "./site-path";
 const quickLinks = [
   ["Home", "/"],
   ["About Us", "/about/"],
-  ["Gemstones", "/#gemstones"],
-  ["Gold", "/#gold"],
-  ["Investor Relations", "/#investors"],
-  ["Media", "/#media"],
+  ["Gemstones", "/gemstones/"],
+  ["Gold", "/gold/"],
+  ["Investor Centre", "/investor-centre/"],
+  ["Media Centre", "/media/"],
 ] as const;
 
 export default function Footer() {
