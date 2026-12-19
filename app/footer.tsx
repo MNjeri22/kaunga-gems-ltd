@@ -8,6 +8,7 @@ const quickLinks = [
   ["Gemstones", "/gemstones/"],
   ["Gold", "/gold/"],
   ["Investor Centre", "/investor-centre/"],
+  ["Investor Portal", "/investor-portal/"],
   ["Media Centre", "/media/"],
 ] as const;
 

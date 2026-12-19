@@ -70,6 +70,7 @@ const pages: Record<string, Page> = {
     title: "Investor Centre",
     lead: "Learn about the company, request investor materials and start a conversation about a proposal.",
     cards: [
+      { title: "Private Investor Portal", text: "Sign in to the restricted document room with your approved account, or request access.", href: "/investor-portal/", action: "Open Investor Portal" },
       { title: "Company profile", text: "Download an overview of the business, leadership, locations and commercial enquiry pathways.", href: "/kaunga-company-profile.pdf", action: "Download Company Profile (PDF)" },
       { title: "Presentations and opportunity summaries", text: "Tell us what material you would like to review. Where available, sharing is subject to the nature of the enquiry and any appropriate confidentiality arrangements.", href: "/contact/#documents", action: "Request Investor Materials" },
       { title: "Project enquiries", text: "Discuss a potential investment or project collaboration directly with the company.", href: "/contact/#gold-investment", action: "Submit an Investment Proposal" },

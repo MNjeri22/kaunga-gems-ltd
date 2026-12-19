@@ -374,3 +374,13 @@ li + li { margin-top: .4rem; }
 @media (max-width: 480px) {
   .direct-enquiry iframe { width: calc(100% + 3rem); margin-inline: -1.5rem; height: 90rem; }
 }
+
+.investor-portal-heading .resource-eyebrow { margin: 0 0 .65rem; }
+.investor-portal-grid { display: grid; grid-template-columns: 1.1fr 1fr; align-items: stretch; gap: 1rem; }
+.investor-access-card { padding: clamp(1.2rem, 3vw, 2.3rem); border-top: 2px solid var(--gold); background: var(--resource-paper); }
+.investor-access-card h2 { font-size: clamp(1.55rem, 3vw, 2.4rem); }
+.investor-access-card p { color: var(--muted); max-width: 54ch; margin: .65rem 0 1.1rem; }
+.investor-access-card p:last-child { margin-bottom: 0; }
+@media (max-width: 760px) {
+  .investor-portal-grid { grid-template-columns: 1fr; }
+}
