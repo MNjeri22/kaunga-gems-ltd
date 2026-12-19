@@ -14,10 +14,14 @@ const categories: Readonly<Record<string, string>> = {
   general: "General business enquiry",
 };
 
-export default function EnquiryForm() {
+type Props = { enquiryType?: keyof typeof categories };
+
+export default function EnquiryForm({ enquiryType }: Props) {
   const [category, setCategory] = useState("");
 
   useEffect(() => {
+    if (enquiryType) return;
+
     function applyHash() {
       const key = window.location.hash.slice(1);
       setCategory(Object.hasOwn(categories, key) ? categories[key] : "");
@@ -26,19 +30,20 @@ export default function EnquiryForm() {
     applyHash();
     window.addEventListener("hashchange", applyHash);
     return () => window.removeEventListener("hashchange", applyHash);
-  }, []);
+  }, [enquiryType]);
 
   const form = new URL(publishedForm);
-  if (category) {
+  const selectedCategory = enquiryType ? categories[enquiryType] : category;
+  if (selectedCategory) {
     form.searchParams.set("usp", "pp_url");
-    form.searchParams.set("entry.1937331221", category);
+    form.searchParams.set("entry.1937331221", selectedCategory);
   }
   const standalone = form.href;
   form.searchParams.set("embedded", "true");
 
   return (
     <section className="resource-form direct-enquiry" aria-label="Website enquiry form">
-      <iframe title="Kaunga & Son Gems website enquiry form" src={form.href} />
+      <iframe key={form.href} title="Kaunga & Son Gems website enquiry form" src={form.href} />
       <p><a href={standalone} target="_blank" rel="noopener noreferrer">Open the enquiry form in a new tab</a></p>
     </section>
   );

@@ -10,7 +10,7 @@ export const navigationLinks = [
   ["Gold Opportunities", "/gold/"],
   ["Gemstones", "/gemstones/"],
   ["Investment Opportunities", "/investment-opportunities/"],
-  ["Suppliers & Buyers", "/suppliers-buyers/"],
+  ["Marketplace", "/suppliers-buyers/"],
   ["Partnerships", "/partnerships/"],
   ["Media Centre", "/media/"],
   ["Investor Centre", "/investor-centre/"],
