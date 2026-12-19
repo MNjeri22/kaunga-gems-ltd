@@ -1,3 +1,14 @@
 {
-  "listings": []
+  "listings": [
+    {
+      "id": "KSG-DEMO-GARNET",
+      "material": "gemstones",
+      "name": "Demo Listing — Rough Garnet",
+      "form": "Rough",
+      "origin": "Illustrative origin",
+      "quantity": "50 ct (example)",
+      "specification": "Sample for workflow review. No gemstone stock is offered for sale.",
+      "availability": "Sold"
+    }
+  ]
 }
