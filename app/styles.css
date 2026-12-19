@@ -365,3 +365,12 @@ li + li { margin-top: .4rem; }
   .resource-form-grid { grid-template-columns: 1fr; }
   .resource-hero .resource-actions > a { flex: 1 1 100%; }
 }
+
+
+.direct-enquiry { min-width: 0; }
+.direct-enquiry iframe { display: block; width: 100%; height: 82rem; border: 0; border-radius: 4px; background: var(--resource-paper); }
+.direct-enquiry a { color: var(--emerald); }
+
+@media (max-width: 480px) {
+  .direct-enquiry iframe { width: calc(100% + 3rem); margin-inline: -1.5rem; height: 90rem; }
+}
