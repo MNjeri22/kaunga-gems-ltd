@@ -4,6 +4,22 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      marketplace_action:
+        description: Marketplace action
+        type: choice
+        options:
+          - deploy
+          - publish
+          - unpublish
+        default: deploy
+      listing:
+        description: Approved public listing record for publish, or listing reference for unpublish
+        type: string
+      confirm:
+        description: I confirm the listing is approved for public release or removal
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,13 +31,55 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  update-catalogue:
+    if: github.event_name == 'workflow_dispatch' && inputs.marketplace_action != 'deploy'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Confirm listing change and branch
+        env:
+          CONFIRMED: ${{ inputs.confirm }}
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" || "$CONFIRMED" != "true" ]]; then
+            echo "Use main and select the confirmation checkbox to publish or unpublish."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Update approved public catalogue
+        env:
+          MARKETPLACE_ACTION: ${{ inputs.marketplace_action }}
+          MARKETPLACE_PAYLOAD: ${{ inputs.listing }}
+        run: node app/update-marketplace-catalogue.mjs
+      - name: Save catalogue to main
+        run: |
+          git add app/marketplace-catalogue.json
+          if git diff --cached --quiet; then
+            echo "The public catalogue already matches this request."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update approved marketplace catalogue"
+          git push origin HEAD:main
+
   deploy:
+    needs: update-catalogue
+    if: always() && !cancelled() && (needs.update-catalogue.result == 'success' || needs.update-catalogue.result == 'skipped')
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
