@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import EnquiryForm from "./enquiry-form";
 import publishedCatalogue from "./marketplace-catalogue.json";
 
+const supplierUploadForm = "https://docs.google.com/forms/d/e/1FAIpQLSevMxSEg1ynNdZx2TWoLc8eCpMex0iVMO6Nq5iYjsxllpCuNA/viewform";
+
 const tradeOptions = [
   {
     id: "gold-buy",
@@ -94,10 +96,18 @@ export default function Marketplace() {
         <section className="market-intake" aria-labelledby="trade-form-title">
           <h2 id="trade-form-title">{selected.action}</h2>
           <p>In “Tell us what you need”, include your registered business name, country of registration and business registration number, if applicable. {selected.details}</p>
-          <p>List the supporting documents you can provide. Our team will arrange private sharing if it needs copies.</p>
+          <p>List the supporting documents you can provide. If Kaunga requests copies, we will give you an enquiry reference and access to the private upload form below.</p>
           <EnquiryForm enquiryType={selected.id} />
         </section>
       )}
+
+      <section className="market-review" aria-labelledby="supplier-upload-title">
+        <h2 id="supplier-upload-title">Upload requested supplier documents</h2>
+        <p>If Kaunga has invited you to upload documents for a gold or gemstone supply enquiry, use the invited Google account. Have your Kaunga enquiry reference and the business email from your original enquiry ready.</p>
+        <a className="resource-button" href={supplierUploadForm} target="_blank" rel="noopener noreferrer">
+          Open Private Supplier Upload
+        </a>
+      </section>
 
       <section className="market-listings" aria-labelledby="market-listings-title">
         <h2 id="market-listings-title">Approved listings</h2>
