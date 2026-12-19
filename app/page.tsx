@@ -6,7 +6,9 @@ export default function Home() {
   return (
     <main id="main" className="resources-site">
       <section className="resource-hero" aria-labelledby="home-title">
-        <Image className="resource-hero-art" src={sitePath("/precious-resources.webp")} alt="" fill priority sizes="100vw" />
+        <div className="resource-hero-visual">
+          <Image className="resource-hero-art" src={sitePath("/precious-resources.webp")} alt="" fill priority sizes="100vw" />
+        </div>
         <div className="shell resource-hero-inner">
           <p className="resource-eyebrow">Kaunga &amp; Son Gems Limited · Dealers in gemstones</p>
           <h1 id="home-title">Precious Resources.<br /><em>Global Opportunities.</em></h1>
