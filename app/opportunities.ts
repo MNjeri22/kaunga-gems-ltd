@@ -12,9 +12,13 @@ export const navigationLinks = [
   ["Gold Opportunities", "/gold/"],
   ["Gemstones", "/gemstones/"],
   ["Investment Opportunities", "/investment-opportunities/"],
-  ["Marketplace", "/suppliers-buyers/"],
-  ["Partnerships", "/partnerships/"],
   ["Media Centre", "/media/"],
-  ["Investor Centre", "/investor-centre/"],
   ["Contact Us", "/contact/"],
+] as const;
+
+export const investmentLinks = [
+  { label: "Investment overview", href: "/investment-opportunities/", summary: "Explore prospecting, mine development and equipment proposals." },
+  { label: "Marketplace", href: "/suppliers-buyers/", summary: "Browse public listings and submit a buyer or supplier enquiry." },
+  { label: "Partnerships", href: "/partnerships/", summary: "Discuss joint ventures, sourcing and site services." },
+  { label: "Investor Centre", href: "/investor-centre/", summary: "Find investor materials and request access to the private portal." },
 ] as const;
