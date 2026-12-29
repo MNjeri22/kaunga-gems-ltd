@@ -5,7 +5,7 @@ import IntroVideos from "../about/intro-videos";
 import Slideshow from "../about/slideshow";
 import { companyName, email, locations, phoneNumbers } from "../company";
 import Cadastre from "../cadastre";
-import { fieldPhotos, FieldPhotoCredit, type FieldPhoto } from "../field-photos";
+import { fieldPhotos, FieldPhotoCaption, type FieldPhoto } from "../field-photos";
 import EnquiryForm from "../enquiry-form";
 import Marketplace from "../marketplace";
 import { sitePath } from "../site-path";
@@ -66,7 +66,7 @@ const pages: Record<string, Page> = {
   },
   media: {
     title: "Media Centre",
-    lead: "Watch our introductions and browse field photographs of mining activity.",
+    lead: "Watch our introductions and browse illustrations of mining and gemstone work.",
   },
   "investor-centre": {
     title: "Investor Centre",
@@ -112,7 +112,7 @@ export default async function OpportunityPage({ params }: Props) {
           {detail.photo && (
             <figure>
               <Image src={sitePath(detail.photo.src)} alt={detail.photo.alt} width={650} height={375} priority sizes="(max-width: 760px) 100vw, 45vw" />
-              <FieldPhotoCredit photo={detail.photo} />
+              <FieldPhotoCaption photo={detail.photo} />
             </figure>
           )}
         </div>
