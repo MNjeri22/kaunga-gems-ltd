@@ -418,3 +418,8 @@ li + li { margin-top: .4rem; }
 @media (max-width: 760px) {
   .cadastre-grid { grid-template-columns: 1fr; }
 }
+
+.resource-hero-caption { color: #e4eee8; }
+@media (max-width: 760px) {
+  .resource-hero-caption { color: var(--muted); }
+}
