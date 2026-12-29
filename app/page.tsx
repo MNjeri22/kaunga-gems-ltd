@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { fieldPhotos, FieldPhotoCredit } from "./field-photos";
 import { pathways } from "./opportunities";
 import { sitePath } from "./site-path";
 
@@ -7,7 +8,7 @@ export default function Home() {
     <main id="main" className="resources-site">
       <section className="resource-hero" aria-labelledby="home-title">
         <div className="resource-hero-visual">
-          <Image className="resource-hero-art" src={sitePath("/precious-resources.webp")} alt="" fill priority sizes="100vw" />
+          <Image className="resource-hero-art" src={sitePath(fieldPhotos.gold.src)} alt="" fill priority sizes="100vw" />
         </div>
         <div className="shell resource-hero-inner">
           <p className="resource-eyebrow">Kaunga &amp; Son Gems Limited · Dealers in gemstones</p>
@@ -26,9 +27,12 @@ export default function Home() {
           <p>Tell us what you want to source, supply or develop. We’ll review your enquiry and discuss the next steps.</p>
         </div>
         <div className="resource-cards">
-          {pathways.map(({label, href, image, summary}) => (
+          {pathways.map(({label, href, photo, summary}) => (
             <article className="resource-card" id={href.slice(1, -1)} key={href}>
-              <Image src={sitePath(image)} alt="" width={540} height={320} sizes="(max-width: 760px) 100vw, 33vw" />
+              <figure>
+                <Image src={sitePath(photo.src)} alt={photo.alt} width={540} height={320} sizes="(max-width: 760px) 100vw, 33vw" />
+                <FieldPhotoCredit photo={photo} />
+              </figure>
               <div>
                 <h3><a href={sitePath(href)}>{label}</a></h3>
                 <p>{summary}</p>
@@ -37,7 +41,7 @@ export default function Home() {
             </article>
           ))}
         </div>
-        <p className="resource-caption">Mineral imagery is illustrative.</p>
+        <p className="resource-caption">Field photography shows industry activity at independently documented sites.</p>
       </section>
 
       <section className="resource-investors" id="investors" aria-labelledby="investors-title">

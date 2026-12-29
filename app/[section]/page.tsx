@@ -4,18 +4,20 @@ import { notFound } from "next/navigation";
 import IntroVideos from "../about/intro-videos";
 import Slideshow from "../about/slideshow";
 import { companyName, email, locations, phoneNumbers } from "../company";
+import Cadastre from "../cadastre";
+import { fieldPhotos, FieldPhotoCredit, type FieldPhoto } from "../field-photos";
 import EnquiryForm from "../enquiry-form";
 import Marketplace from "../marketplace";
 import { sitePath } from "../site-path";
 
 type Card = { title: string; text: string; href?: string; action?: string };
-type Page = { title: string; lead: string; image?: string; cards?: Card[]; note?: string };
+type Page = { title: string; lead: string; photo?: FieldPhoto; cards?: Card[]; note?: string };
 
 const pages: Record<string, Page> = {
   gold: {
     title: "Gold Opportunities",
-    lead: "One starting point for gold buyers, suppliers, investors and project partners.",
-    image: "/gold.webp",
+    lead: "Enquire about buying or supplying gold, or bring us a mining, prospecting or equipment proposal.",
+    photo: fieldPhotos.gold,
     cards: [
       { title: "Buy gold", text: "Share your target quantity, form, purity, destination and delivery requirements.", href: "/suppliers-buyers/#gold-buy", action: "Send a Purchase Enquiry" },
       { title: "Supply gold", text: "Introduce your company and describe your available supply, origin and supporting documents.", href: "/suppliers-buyers/#gold-supply", action: "Send a Supply Enquiry" },
@@ -27,20 +29,22 @@ const pages: Record<string, Page> = {
   gemstones: {
     title: "Gemstone Trading",
     lead: "Source gemstones or introduce your stock for commercial review. We welcome international enquiries for rough and polished material.",
-    image: "/gemstone.webp",
+    photo: fieldPhotos.gems,
     cards: [
       { title: "Buyer sourcing and RFQs", text: "Specify the gemstone, form, weight, colour, treatment requirements, destination and delivery timing.", href: "/suppliers-buyers/#gem-buy", action: "I Want to Buy Gemstones" },
       { title: "Seller and wholesale enquiries", text: "Tell us what you sell, the quantity available and what origin, treatment or laboratory documentation you can provide.", href: "/suppliers-buyers/#gem-sell", action: "I Want to Sell Gemstones" },
       { title: "Catalogue and availability", text: "Ask about stones such as tanzanite, sapphire, ruby or emerald. We discuss current availability and any supporting reports in response to your requirements." },
     ],
-    note: "The imagery illustrates gemstone types and forms. Request a quote for current supply and stone specifications.",
+    note: "Request a quote for current availability and stone specifications. Include any origin, treatment or lab-report requirements in your enquiry.",
   },
   "investment-opportunities": {
     title: "Investment Opportunities",
-    lead: "Share your investment thesis, preferred geography and the role you want to play.",
+    lead: "Discuss prospecting, mine development or equipment investment and tell us how you would like to participate.",
+    photo: fieldPhotos.equipment,
     cards: [
       { title: "Trading and sourcing finance", text: "Outline the commercial activity, proposed capital range and financing structure.", href: "/contact/#gold-investment", action: "Submit a Financing Proposal" },
-      { title: "Mining and exploration proposals", text: "Share the project jurisdiction, development stage, available documentation and partnership interests.", href: "/contact/#gold-investment", action: "Introduce a Project" },
+      { title: "Prospecting and mine development", text: "Describe the site, licence reference, exploration stage, work plan and budget. Explain what work has been done and what the proposed funding would support.", href: "/contact/#gold-investment", action: "Introduce a Project" },
+      { title: "Equipment investment", text: "Bring a proposal for excavators, crushers or water pumps. Include specifications, intended site, indicative costs, maintenance and operating responsibilities.", href: "/contact/#gold-investment", action: "Discuss Equipment Investment" },
       { title: "Strategic collaboration", text: "Discuss a joint venture, market access, technical support or a long-term sourcing relationship.", href: "/partnerships/", action: "Explore Partnerships" },
     ],
     note: "These are enquiry pathways. Each proposal requires its own review. No investment return is guaranteed.",
@@ -48,19 +52,21 @@ const pages: Record<string, Page> = {
   "suppliers-buyers": {
     title: "Gold & Gemstone Marketplace",
     lead: "Submit buying requirements or introduce your supply to Kaunga & Son Gems Limited. Our team reviews businesses and trade documentation before publishing a listing.",
-    image: "/gemstone-and-gold.webp",
+    photo: fieldPhotos.gems,
   },
   partnerships: {
     title: "Strategic Partnerships",
     lead: "Introduce your organisation and the commercial relationship you want to explore with Kaunga & Son Gems Limited.",
+    photo: fieldPhotos.equipment,
     cards: [
       { title: "Sourcing and distribution", text: "Outline the material, markets and proposed scope of a sourcing or distribution relationship.", href: "/contact/#partnership", action: "Propose a Commercial Partnership" },
       { title: "Projects and joint ventures", text: "Describe the project stage, location, parties and proposed division of responsibilities.", href: "/contact/#partnership", action: "Submit a Joint Venture Enquiry" },
+      { title: "Equipment and site services", text: "Describe the excavation, crushing, pumping or other support you can provide, including your operating region and equipment capacity.", href: "/contact/#partnership", action: "Propose an Equipment Partnership" },
     ],
   },
   media: {
     title: "Media Centre",
-    lead: "Watch company introductions and browse illustrative gemstone and gold imagery.",
+    lead: "Watch our introductions and browse field photographs of mining activity.",
   },
   "investor-centre": {
     title: "Investor Centre",
@@ -103,7 +109,12 @@ export default async function OpportunityPage({ params }: Props) {
             <h1>{detail.title}</h1>
             <p>{detail.lead}</p>
           </div>
-          {detail.image && <Image src={sitePath(detail.image)} alt="Illustrative mineral specimen" width={520} height={260} priority sizes="(max-width: 760px) 100vw, 45vw" />}
+          {detail.photo && (
+            <figure>
+              <Image src={sitePath(detail.photo.src)} alt={detail.photo.alt} width={650} height={375} priority sizes="(max-width: 760px) 100vw, 45vw" />
+              <FieldPhotoCredit photo={detail.photo} />
+            </figure>
+          )}
         </div>
       </header>
 
@@ -120,6 +131,19 @@ export default async function OpportunityPage({ params }: Props) {
           </div>
         )}
         {detail.note && <p className="resource-note">{detail.note}</p>}
+        {section === "gold" && (
+          <section className="resource-subsection" id="purchase-payment" aria-labelledby="purchase-heading">
+            <h2 id="purchase-heading">Gold purchase and payment process</h2>
+            <p className="resource-note">Purchase and payment terms are agreed for each transaction after review. Submit an enquiry to begin.</p>
+            <ol className="resource-process">
+              <li><h3>Share the requirement</h3><p>Include the gold form, target purity, quantity, delivery location and timing.</p></li>
+              <li><h3>Review supply</h3><p>Discuss availability and review supplier details, origin records and any assay documents relevant to the proposed purchase.</p></li>
+              <li><h3>Agree written terms</h3><p>Confirm the price, currency, payment method and timing, inspection and delivery responsibilities in writing.</p></li>
+            </ol>
+            <a className="resource-text-link" href={sitePath("/suppliers-buyers/#gold-buy")}>Start a gold purchase enquiry</a>
+          </section>
+        )}
+        {(section === "gold" || section === "investment-opportunities") && <Cadastre />}
         {section === "suppliers-buyers" && <Marketplace />}
         {section === "media" && <div className="about-media"><IntroVideos /><Slideshow /></div>}
         {section === "contact" && (
