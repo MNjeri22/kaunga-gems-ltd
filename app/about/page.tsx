@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { companyName, contact, locations, managingDirector } from "../company";
 
-import { fieldPhotos, FieldPhotoCredit } from "../field-photos";
+import { fieldPhotos, FieldPhotoCaption } from "../field-photos";
 
 import IntroVideos from "./intro-videos";
 import Slideshow from "./slideshow";
@@ -29,7 +29,7 @@ export default function About() {
         </div>
         <figure className="about-visual">
           <Image src={sitePath(fieldPhotos.gems.src)} alt={fieldPhotos.gems.alt} width={750} height={500} sizes="(max-width: 760px) 100vw, 48vw" priority />
-          <FieldPhotoCredit photo={fieldPhotos.gems} />
+          <FieldPhotoCaption photo={fieldPhotos.gems} />
         </figure>
       </section>
 
