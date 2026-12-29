@@ -2,13 +2,10 @@
 
 import { sitePath } from "../site-path";
 import Image from "next/image";
+import { fieldPhotos, FieldPhotoCredit } from "../field-photos";
 import { useState } from "react";
 
-const slides = [
-  { src: "/gemstone-and-gold.webp", alt: "Green gemstone and gold nuggets side by side", label: "Gemstones and gold" },
-  { src: "/gemstone.webp", alt: "Close-up of a faceted green gemstone", label: "Gemstone detail" },
-  { src: "/gold.webp", alt: "Close-up of textured gold nuggets", label: "Gold detail" },
-] as const;
+const slides = [fieldPhotos.gems, fieldPhotos.gold, fieldPhotos.equipment];
 
 export default function Slideshow() {
   const [index, setIndex] = useState(0);
@@ -25,9 +22,10 @@ export default function Slideshow() {
         <div className="about-slide-image">
           <Image src={sitePath(slide.src)} alt={slide.alt} fill sizes="(max-width: 760px) 100vw, 48vw" />
         </div>
-        <figcaption aria-live="polite">{slide.label} · Illustrative image · {index + 1} of {slides.length}</figcaption>
+        <FieldPhotoCredit photo={slide} />
       </figure>
       <div className="about-slide-controls">
+        <span aria-live="polite">{index + 1} of {slides.length}</span>
         <button type="button" onClick={() => move(-1)}>Previous</button>
         <button type="button" onClick={() => move(1)}>Next</button>
       </div>

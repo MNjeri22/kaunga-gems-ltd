@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { companyName, contact, locations, managingDirector } from "../company";
 
+import { fieldPhotos, FieldPhotoCredit } from "../field-photos";
+
 import IntroVideos from "./intro-videos";
 import Slideshow from "./slideshow";
 
@@ -23,11 +25,11 @@ export default function About() {
           <p className="eyebrow">About us</p>
           <h1 id="about-heading">{companyName}</h1>
           <p className="intro">We are a Kenyan gemstone trading company. We also welcome inquiries about buying and supplying gold, investment proposals and commercial partnerships.</p>
-          <a className="button gold-button" href="#contact">Contact our team</a>
+          <a className="button gold-button" href="#leadership-team">Meet our leadership</a>
         </div>
         <figure className="about-visual">
-          <Image src={sitePath("/gemstone-and-gold.webp")} alt="Illustration of a faceted green gemstone and gold nuggets" width={750} height={500} sizes="(max-width: 760px) 100vw, 48vw" priority />
-          <figcaption>Gemstone and gold illustration</figcaption>
+          <Image src={sitePath(fieldPhotos.gems.src)} alt={fieldPhotos.gems.alt} width={750} height={500} sizes="(max-width: 760px) 100vw, 48vw" priority />
+          <FieldPhotoCredit photo={fieldPhotos.gems} />
         </figure>
       </section>
 
@@ -98,11 +100,13 @@ export default function About() {
         </div>
       </section>
 
-      <section className="shell section split about-details" aria-label="Leadership and locations">
+      <section className="shell section split about-details" id="leadership-team" aria-labelledby="leadership-heading">
         <article>
-          <h2>Leadership</h2>
-          <p className="person">{managingDirector}</p>
-          <p>Managing Director</p>
+          <h2 id="leadership-heading">Leadership and Team</h2>
+          <div className="leadership-profile">
+            <h3 className="person">{managingDirector}</h3>
+            <p>Managing Director</p>
+          </div>
         </article>
         <article>
           <h2>Our presence in Kenya</h2>
