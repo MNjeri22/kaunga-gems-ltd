@@ -2,7 +2,7 @@
 
 import { sitePath } from "../site-path";
 import Image from "next/image";
-import { fieldPhotos, FieldPhotoCredit } from "../field-photos";
+import { fieldPhotos, FieldPhotoCaption } from "../field-photos";
 import { useState } from "react";
 
 const slides = [fieldPhotos.gems, fieldPhotos.gold, fieldPhotos.equipment];
@@ -22,7 +22,7 @@ export default function Slideshow() {
         <div className="about-slide-image">
           <Image src={sitePath(slide.src)} alt={slide.alt} fill sizes="(max-width: 760px) 100vw, 48vw" />
         </div>
-        <FieldPhotoCredit photo={slide} />
+        <FieldPhotoCaption photo={slide} />
       </figure>
       <div className="about-slide-controls">
         <span aria-live="polite">{index + 1} of {slides.length}</span>
