@@ -1,4 +1,5 @@
 name: Deploy Kaunga Gems to GitHub Pages
+run-name: ${{ inputs.publication_request && format('Kaunga listing {0}', inputs.publication_request) || github.event.head_commit.message || 'Deploy Kaunga Gems to GitHub Pages' }}
 
 on:
   push:
@@ -15,6 +16,9 @@ on:
         default: deploy
       listing:
         description: Approved public listing record for publish, or listing reference for unpublish
+        type: string
+      publication_request:
+        description: Dashboard publication request ID
         type: string
       confirm:
         description: I confirm the listing is approved for public release or removal
@@ -91,6 +95,7 @@ jobs:
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
           GITHUB_PAGES: 'true'
+          NEXT_PUBLIC_KAUNGA_ENQUIRY_ORIGIN: ${{ vars.KAUNGA_ENQUIRY_ORIGIN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
