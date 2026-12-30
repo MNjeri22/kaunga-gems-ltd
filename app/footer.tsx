@@ -56,7 +56,11 @@ export default function Footer() {
 
         <div className="footer-copyright footer-end">
           <span>© {new Date().getFullYear()} {companyName}</span>
-          <div><a href={sitePath("/privacy/")}>Privacy</a><a href={sitePath("/terms/")}>Terms</a></div>
+          <div>
+            <a href={sitePath("/privacy/")}>Privacy</a>
+            <a href={sitePath("/terms/")}>Terms</a>
+            <a href="https://kaunga-gems-admin.onrender.com/admin/">Admin Login</a>
+          </div>
         </div>
       </div>
     </footer>
