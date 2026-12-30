@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { companyName } from "../company";
 import { sitePath } from "../site-path";
+import { InvestorAccount } from "../admin-console";
 
 export const metadata: Metadata = {
   title: "Private Investor Portal | " + companyName,
@@ -24,7 +25,8 @@ export default function InvestorPortal() {
       <section className="shell section resource-section investor-portal-grid" aria-label="Investor access options">
         <article className="investor-access-card">
           <h2>Document room</h2>
-          <p>Sign in with the Google account that received your invitation.</p>
+          {process.env.NEXT_PUBLIC_KAUNGA_PLATFORM === "true" && <InvestorAccount />}
+          <p>For materials previously shared through Google Drive, use the Google account that received your invitation.</p>
           <a className="resource-button" href={documentRoomUrl} target="_blank" rel="noopener noreferrer">
             Sign In to Google Drive
           </a>
