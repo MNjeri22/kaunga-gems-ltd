@@ -57,14 +57,18 @@ async function requestBody(request) {
   }
 }
 
+function providerHeaders(key, token) {
+  const bearer = token ?? (key.startsWith("eyJ") ? key : null);
+  return { apikey: key, ...(bearer ? { Authorization: "Bearer " + bearer } : {}) };
+}
+
 async function service(path, { method = "GET", body, token, auth = false } = {}) {
   const key = auth ? publicKey : serviceKey;
   const response = await fetch(project + path, {
     method,
     signal: AbortSignal.timeout(12000),
     headers: {
-      apikey: key,
-      Authorization: "Bearer " + (token ?? key),
+      ...providerHeaders(key, token),
       "Content-Type": "application/json",
       Prefer: "return=representation",
     },
@@ -188,14 +192,16 @@ async function authentication(request, response, route, input) {
 }
 
 async function submitEnquiry(request, response, input) {
-  await rate(request, "enquiry", 8, 3600);
+  await rate(request, "enquiry", 120, 3600);
   const category = string(input, "category", 30, true);
   if (!Object.hasOwn(contract.categories, category) || input.consent !== "on" || input.website) {
     throw new HttpError(400, "Select a category and confirm you agree to enquiry follow-up.");
   }
+  const email = validEmail(input);
+  await rate(request, "enquiry-contact", 8, 3600, email);
   const details = Object.fromEntries(contract.enquiryDetailFields.map((field) => [field, string(input, field, 400)]).filter(([, value]) => value));
   const [saved] = await database("enquiries", { select: "reference" }, { method: "POST", body: {
-    category, details, email: validEmail(input), name: string(input, "name", 120, true),
+    category, details, email, name: string(input, "name", 120, true),
     organisation: string(input, "organisation", 160), country: string(input, "country", 100, true),
     telephone: string(input, "telephone", 45), description: string(input, "description", 4000, true),
   } });
@@ -217,7 +223,7 @@ async function documents(request, response, route) {
   if (!document) throw new HttpError(404, "Document unavailable.");
   const path = document.storage_path.split("/").map(encodeURIComponent).join("/");
   const file = await fetch(project + "/storage/v1/object/authenticated/kaunga-restricted/" + path, {
-    headers: { apikey: serviceKey, Authorization: "Bearer " + serviceKey },
+    headers: providerHeaders(serviceKey),
     signal: AbortSignal.timeout(15000),
     cache: "no-store",
   });
