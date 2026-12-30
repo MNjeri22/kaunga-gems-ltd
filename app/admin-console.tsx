@@ -7,7 +7,7 @@ import { sitePath } from "./site-path";
 type Session = { email: string; role: string; assurance: string; factors: string[] };
 type Row = Record<string, unknown> & { id: string };
 type Enquiry = Row & { category: keyof typeof contract.categories; description: string; status: string; updated_at: string; details: Record<string, string> };
-type Listing = Row & { state: string; material: string; facts: Record<string, string | string[]>; updated_at: string };
+type Listing = Row & { state: string; publication?: { status: string; target: string; run?: number } | null; material: string; facts: Record<string, string | string[]>; updated_at: string };
 type Panel = "enquiries" | "listings" | "events" | "documents" | "users";
 
 async function api<T>(path: string, method = "GET", data?: Record<string, unknown>) {
@@ -109,6 +109,17 @@ function Authenticator({ session, load }: { session: Session; load: () => Promis
 function ListingEditor({ listing, save }: { listing?: Listing; save: (path: string, method: string, data: Record<string, unknown>) => Promise<void> }) {
   const [state, setState] = useState(listing?.state ?? "Draft");
   const editable = !listing || listing.state === "Draft" && state === "Draft";
+  if (listing?.publication) {
+    const { status, target, run } = listing.publication;
+    return <div className="platform-stack">
+      <p>{status === "failed" ? "GitHub Pages did not confirm the release. Retry this publication or check the run." : "Waiting for GitHub Pages to confirm this publication."}</p>
+      <div className="platform-controls">
+        <button type="button" onClick={() => void save("admin/listings/" + listing.id + "/publication", "POST", {})}>Check publication</button>
+        {status === "failed" && <button type="button" onClick={() => void save("admin/listings/" + listing.id, "PATCH", { state: target, updated_at: listing.updated_at })}>Retry publication</button>}
+        {run && <a href={"https://github.com/MNjeri22/kaunga-gems-ltd/actions/runs/" + run} target="_blank" rel="noopener noreferrer">View deployment</a>}
+      </div>
+    </div>;
+  }
   const allowed = !listing ? ["Draft"] : listing.state === "Draft" ? ["Draft", "Approved", "Archived"] : listing.state === "Approved" ? ["Approved", "Published", "Draft", "Archived"] : listing.state === "Published" ? ["Published", "Draft", "Archived"] : ["Archived", "Draft"];
   return <form className="resource-form" onSubmit={(event) => {
     const data = formData(event);
@@ -178,8 +189,8 @@ export default function AdminConsole() {
     setBusy(true);
     setMessage("");
     try {
-      await api(path, method, data);
-      setMessage("Saved.");
+      const saved = await api<{ state?: string; publication?: { status: string } | null }>(path, method, data);
+      setMessage(saved.publication?.status === "failed" ? "GitHub Pages did not confirm the release." : saved.publication ? "Publication requested. Check the listing for progress." : "Saved.");
       await refresh();
     } catch (error) { setMessage((error as Error).message); }
     finally { setBusy(false); }
@@ -214,7 +225,7 @@ export default function AdminConsole() {
         }
         if (panel === "listings") {
           const listing = row as Listing;
-          return <details className="platform-panel" key={key}><summary>{listing.id} · {display(listing.facts.name)} · {listing.material} · {listing.state}</summary><ListingEditor key={listing.updated_at} listing={listing} save={save} /></details>;
+          return <details className="platform-panel" key={key}><summary>{listing.id} · {display(listing.facts.name)} · {listing.material} · {listing.state}{listing.publication ? " · Publication " + listing.publication.status : ""}</summary><ListingEditor key={listing.updated_at} listing={listing} save={save} /></details>;
         }
         return <article className="platform-panel" key={key}><dl className="catalogue-facts">{Object.entries(row).filter(([field]) => field !== "storage_path").map(([field, value]) => <div style={{ display: "contents" }} key={field}><dt>{field.replaceAll("_", " ")}</dt><dd>{display(value)}</dd></div>)}</dl></article>;
       })}

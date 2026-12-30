@@ -18,7 +18,6 @@ type Listing = Partial<Record<Field, string>> & {
 const pageLabels: Record<string, string> = { carat: "Carat weight", colour: "Colour", certification: "Lab report" };
 const gemstoneCategories = ["Emerald", "Ruby", "Sapphire", "Tanzanite", "Tourmaline", "Aquamarine", "Garnet", "Amethyst", "Citrine"];
 const staticListings = published.listings as Listing[];
-const serverMode = process.env.NEXT_PUBLIC_KAUNGA_PLATFORM === "true";
 
 function displayName(field: string) {
   return pageLabels[field] ?? field[0].toUpperCase() + field.slice(1);
@@ -30,9 +29,7 @@ function safeImage(path: string) {
 
 export default function Catalogue({ material }: { material?: Listing["material"] }) {
   const [filters, setFilters] = useState<Partial<Record<Field, string>>>({});
-  const [records, setRecords] = useState(serverMode ? [] : staticListings);
   const [selected, setSelected] = useState("");
-  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
     function select() {
@@ -43,19 +40,7 @@ export default function Catalogue({ material }: { material?: Listing["material"]
     return () => window.removeEventListener("popstate", select);
   }, []);
 
-  useEffect(() => {
-    if (!serverMode) return;
-    const controller = new AbortController();
-    fetch(sitePath("/api/catalogue"), { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error();
-        return response.json() as Promise<Listing[]>;
-      }).then(setRecords)
-      .catch(() => { if (!controller.signal.aborted) setUnavailable(true); });
-    return () => controller.abort();
-  }, []);
-
-  const listings = records.filter((listing) => !material || listing.material === material);
+  const listings = staticListings.filter((listing) => !material || listing.material === material);
   const matching = selected
     ? listings.filter((listing) => listing.id === selected)
     : listings.filter((listing) => searchable.every((field) => !filters[field] || listing[field] === filters[field]));
@@ -65,7 +50,6 @@ export default function Catalogue({ material }: { material?: Listing["material"]
       <div>
         <h2 id="market-listings-title">{material === "gemstones" ? "Gemstone catalogue" : material === "gold" ? "Published gold opportunities" : "Approved listings"}</h2>
         {material === "gemstones" && <p className="intro">Send a sourcing brief for {gemstoneCategories.join(", ")} or another stone.</p>}
-        {unavailable && <p role="status">The catalogue could not refresh. Contact our team for current availability.</p>}
       </div>
       {selected && <a className="resource-text-link" href={sitePath(material ? "/" + material + "/#market-listings-title" : "/suppliers-buyers/#market-listings-title")}>See all listings</a>}
       {!selected && listings.length > 0 && <details className="platform-panel" open>

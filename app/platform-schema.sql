@@ -32,6 +32,7 @@ create table public.kaunga_listings (
   material text not null check (material in ('gold','gemstones')),
   facts jsonb not null check (jsonb_typeof(facts) = 'object' and length(facts->>'name') between 1 and 120 and jsonb_typeof(facts->'name') = 'string'),
   state text not null default 'Draft' check (state in ('Draft','Approved','Published','Archived')),
+  publication jsonb check (publication is null or jsonb_typeof(publication) = 'object'),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   updated_by uuid references auth.users(id) on delete set null
@@ -125,7 +126,7 @@ begin
     if tg_op = 'INSERT' and new.state <> 'Draft' then raise exception 'Create listings as drafts'; end if;
     if tg_op = 'UPDATE' then
       if new.state = 'Approved' and old.state not in ('Draft','Approved') then raise exception 'Return to draft before approval'; end if;
-      if new.state = 'Published' and (old.state <> 'Approved' or nullif(old.facts->>'availability','') is null) then raise exception 'Approve listing before publication'; end if;
+      if new.state = 'Published' and new.state is distinct from old.state and (old.state <> 'Approved' or nullif(old.facts->>'availability','') is null) then raise exception 'Approve listing before publication'; end if;
       if (old.state <> 'Draft' or new.state <> 'Draft') and (old.facts is distinct from new.facts or old.material is distinct from new.material) then
         raise exception 'Listing data may only change while in Draft';
       end if;

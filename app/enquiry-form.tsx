@@ -6,6 +6,7 @@ import { sitePath } from "./site-path";
 
 const publishedForm = "https://docs.google.com/forms/d/e/1FAIpQLSfNTyAF1OdA-Z2iTq48nCjLSK6xgi6l31TVoTGJB4b6RqAnJg/viewform";
 const { categories } = contract;
+const nativeEnquiryOrigin = process.env.NEXT_PUBLIC_KAUNGA_ENQUIRY_ORIGIN;
 export type EnquiryCategory = keyof typeof categories;
 type Props = { enquiryType?: EnquiryCategory; compact?: boolean };
 
@@ -96,13 +97,27 @@ export default function EnquiryForm({ enquiryType, compact }: Props) {
     </section>;
   }
 
+  const nativeForm = nativeEnquiryOrigin ? new URL("/enquiry/", nativeEnquiryOrigin) : undefined;
+  if (nativeForm?.protocol === "https:") {
+    if (selectedCategory) nativeForm.hash = selectedCategory;
+    if (listing) nativeForm.searchParams.set("reference", listing);
+    const href = nativeForm.href;
+    return <section className="resource-form direct-enquiry enquiry-loading" aria-label="Website enquiry form">
+      {compact && <div className="resource-actions">
+        <button className="resource-button" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "Hide enquiry form" : "Open enquiry form"}</button>
+      </div>}
+      {expanded && <iframe className="native-enquiry-frame" key={href} title="Kaunga website enquiry form" src={href} loading={compact ? "lazy" : "eager"} />}
+      <p><a href={href} target="_blank" rel="noopener noreferrer">Open the enquiry form in a new tab</a></p>
+    </section>;
+  }
+
   return <section className="resource-form direct-enquiry enquiry-loading" aria-label="Website enquiry form">
     {listing && <p>Include listing reference <strong>{listing}</strong> in your enquiry.</p>}
     {compact && <div className="resource-actions">
       <button className="resource-button" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>{expanded ? "Hide enquiry form" : "Open enquiry form"}</button>
       <a href={standalone} target="_blank" rel="noopener noreferrer">Open in a new tab <span aria-hidden="true">↗</span></a>
     </div>}
-    {expanded && <iframe key={form.href} title={selectedCategory ? categories[selectedCategory] : "Kaunga & Son Gems website enquiry form"} src={form.href} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" />}
+    {expanded && <iframe key={form.href} title={selectedCategory ? categories[selectedCategory] : "Kaunga & Son Gems website enquiry form"} src={form.href} loading={compact ? "lazy" : "eager"} referrerPolicy="strict-origin-when-cross-origin" />}
     {!compact && <p><a href={standalone} target="_blank" rel="noopener noreferrer">Open the enquiry form in a new tab</a></p>}
   </section>;
 }

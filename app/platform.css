@@ -26,3 +26,7 @@
 .platform-hide { position: absolute; left: -10000px; }
 @media (max-width: 650px) { .platform-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+.direct-enquiry iframe.native-enquiry-frame { height: clamp(44rem, 90vw, 58rem); background: #fff; }
+body:has(main[data-enquiry-embed]) > :is(.site-header, .site-footer, .skip) { display: none; }
+main[data-enquiry-embed] { width: min(100% - 2rem, 45rem); padding-block: .5rem; }
+main[data-enquiry-embed] > .resource-subsection { margin-top: 0; }

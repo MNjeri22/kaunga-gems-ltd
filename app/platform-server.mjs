@@ -1,16 +1,18 @@
-import { createHash } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { createServer } from "node:http";
 import { readFileSync } from "node:fs";
 import next from "next";
+import { checkPublication, dispatchPublication, publicationRecord } from "./marketplace-publishing.mjs";
 
 const contract = JSON.parse(readFileSync(new URL("./platform-contract.json", import.meta.url), "utf8"));
 const dev = process.argv.includes("--dev");
-const origin = new URL(process.env.KAUNGA_ORIGIN).origin;
+const origin = new URL(process.env.KAUNGA_ORIGIN ?? ("https://" + process.env.RENDER_EXTERNAL_HOSTNAME)).origin;
 const supabase = new URL(process.env.SUPABASE_URL);
 const project = supabase.origin;
 const publicKey = process.env.SUPABASE_AUTH_KEY;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const githubToken = process.env.KAUNGA_GITHUB_ACTIONS_TOKEN;
 const port = Number(process.env.PORT ?? new URL(origin).port) || 3000;
 const local = dev && new URL(origin).hostname === "localhost";
 const cookieName = local ? "kaunga_session" : "__Host-kaunga_session";
@@ -240,9 +242,58 @@ function essentialReadFilters(url) {
   return { limit: "50", offset: String(Number(page) * 50) };
 }
 
+async function updateListing(id, updatedAt, changes) {
+  const [row] = await database("listings", { id: "eq." + id, updated_at: "eq." + updatedAt }, { method: "PATCH", body: changes });
+  if (!row) throw new HttpError(409, "The listing changed. Refresh before editing it again.");
+  return row;
+}
+
+async function publishListing(id, updatedAt, target, actor) {
+  if (!githubToken) throw new HttpError(503, "GitHub Pages publishing has not been connected.");
+  const [listing] = await database("listings", { id: "eq." + id, updated_at: "eq." + updatedAt });
+  if (!listing) throw new HttpError(409, "The listing changed. Refresh before editing it again.");
+  if (listing.publication && (listing.publication.status !== "failed" || listing.publication.target !== target)) {
+    throw new HttpError(409, "Check or retry the current publication before making another change.");
+  }
+  let payload = id;
+  if (target === "Published" && listing.state === "Approved") {
+    try { payload = JSON.stringify(publicationRecord(listing)); }
+    catch (error) { throw new HttpError(400, error.message); }
+  } else if (listing.state !== "Published" || !["Draft", "Archived"].includes(target)) {
+    throw new HttpError(400, "Approve a listing before publishing, or select a published listing to remove.");
+  }
+  const publication = { request: randomUUID(), target, status: "pending" };
+  const claimed = await updateListing(id, updatedAt, { publication, updated_by: actor });
+  let outcome;
+  try { outcome = await dispatchPublication(githubToken, publication, payload); }
+  catch { return claimed; }
+  return updateListing(id, claimed.updated_at, { publication: { ...publication, ...outcome }, updated_by: actor });
+}
+
+async function refreshPublication(id, actor) {
+  if (!githubToken) throw new HttpError(503, "GitHub Pages publishing has not been connected.");
+  const [listing] = await database("listings", { id: "eq." + id });
+  if (!listing?.publication) throw new HttpError(404, "No publication request was found.");
+  let publication;
+  try { publication = await checkPublication(githubToken, listing.publication); }
+  catch { throw new HttpError(502, "GitHub Pages status is temporarily unavailable. Check again shortly."); }
+  const changes = publication.status === "succeeded"
+    ? { state: publication.target, publication: null, updated_by: actor }
+    : { publication, updated_by: actor };
+  return updateListing(id, listing.updated_at, changes);
+}
+
 async function administration(request, response, route, url, input) {
   const { user } = await session(request, true);
-  const [, , table, id] = route.split("/");
+  const [, , table, id, operation, excess] = route.split("/");
+  if (excess !== undefined) throw new HttpError(404, "Unknown section.");
+  if (operation) {
+    if (request.method !== "POST" || table !== "listings" || operation !== "publication" || !reference.test(id)) {
+      throw new HttpError(404, "Unknown operation.");
+    }
+    await rate(request, "publication-status", 30, 60, user.id);
+    return send(response, 200, await refreshPublication(id, user.id));
+  }
   if (!["enquiries", "listings", "events", "documents", "users", "document_access"].includes(table)) throw new HttpError(404, "Unknown section.");
   if (request.method === "GET" && !id) {
     const order = table === "events" ? "happened_at.desc" : ["enquiries", "listings", "documents"].includes(table) ? "created_at.desc" : undefined;
@@ -277,6 +328,12 @@ async function administration(request, response, route, url, input) {
   } else {
     const state = string(input, "state", 30, true);
     if (!contract.listingStatuses.includes(state)) throw new HttpError(400, "Select a valid publication status.");
+    const [current] = await database("listings", { id: "eq." + id, updated_at: "eq." + updatedAt, select: "state,publication" });
+    if (!current) throw new HttpError(409, "The listing changed. Refresh before editing it again.");
+    if (state === "Published" || current.state === "Published") {
+      return send(response, 200, await publishListing(id, updatedAt, state, user.id));
+    }
+    if (current.publication) throw new HttpError(409, "Check or retry the current publication first.");
     changes = { ...changes, state };
     if (state === "Draft" && input.name !== undefined) changes.facts = listingFacts(input);
   }
@@ -290,16 +347,13 @@ async function api(request, response, url) {
   const method = request.method;
   if (method !== "GET" && request.headers.origin !== origin) throw new HttpError(403, "Use the Kaunga website to submit this request.");
   const input = method === "POST" || method === "PATCH" ? await requestBody(request) : {};
+  if (method === "GET" && route === "/health") return send(response, 200, { status: "ok" });
   if (method === "POST" && route === "/enquiries") return submitEnquiry(request, response, input);
   if (method === "POST" && route === "/newsletter") {
     await rate(request, route, 5, 3600);
     if (input.consent !== "on") throw new HttpError(400, "Confirm that you agree to receive updates.");
     await service("/rest/v1/rpc/kaunga_subscribe", { method: "POST", body: { p_email: validEmail(input) } });
     return send(response, 200, {});
-  }
-  if (method === "GET" && route === "/catalogue") {
-    const rows = await database("listings", { state: "eq.Published", select: "id,material,facts", limit: "500", order: "id.asc" });
-    return send(response, 200, rows.map(({ id, material, facts }) => ({ ...facts, id, material })));
   }
   if (method === "GET" && (route === "/documents" || route.startsWith("/documents/"))) return documents(request, response, route);
   if (route.startsWith("/admin/")) return administration(request, response, route, url, input);
@@ -315,12 +369,14 @@ const handle = app.getRequestHandler();
 createServer(async (request, response) => {
   response.setHeader("X-Content-Type-Options", "nosniff");
   response.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-  response.setHeader("X-Frame-Options", "DENY");
   response.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
-  response.setHeader("Content-Security-Policy", "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-src https://docs.google.com");
   if (!local) response.setHeader("Strict-Transport-Security", "max-age=31536000");
   try {
     const url = new URL(request.url, origin);
+    const embeddedEnquiry = [base + "/enquiry", base + "/enquiry/"].includes(url.pathname);
+    if (!embeddedEnquiry) response.setHeader("X-Frame-Options", "DENY");
+    const ancestors = embeddedEnquiry ? "https://mnjeri22.github.io" : "'none'";
+    response.setHeader("Content-Security-Policy", "frame-ancestors " + ancestors + "; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; frame-src https://docs.google.com");
     if (url.pathname.startsWith(base + "/api/")) await api(request, response, url);
     else await handle(request, response);
   } catch (error) {
