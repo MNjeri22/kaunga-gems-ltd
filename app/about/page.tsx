@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { companyName, contact, locations, managingDirector } from "../company";
 
-import { fieldPhotos, FieldPhotoCaption } from "../field-photos";
+import { fieldPhotos } from "../field-photos";
 
 import IntroVideos from "./intro-videos";
 import Slideshow from "./slideshow";
@@ -29,7 +29,6 @@ export default function About() {
         </div>
         <figure className="about-visual">
           <Image src={sitePath(fieldPhotos.gems.src)} alt={fieldPhotos.gems.alt} width={750} height={500} sizes="(max-width: 760px) 100vw, 48vw" priority />
-          <FieldPhotoCaption photo={fieldPhotos.gems} />
         </figure>
       </section>
 
@@ -106,6 +105,7 @@ export default function About() {
           <div className="leadership-profile">
             <h3 className="person">{managingDirector}</h3>
             <p>Managing Director</p>
+            <p>Daniel leads Kaunga &amp; Son Gems Limited, guiding its gemstone trading business and gold opportunities. He oversees the company’s relationships with buyers, suppliers and commercial partners.</p>
           </div>
         </article>
         <article>
