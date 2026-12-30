@@ -38,12 +38,12 @@ const pages: Record<string, Page> = {
   gemstones: {
     title: "Gemstone Trading",
     lead: "Buy or supply rough and polished gemstones.",
-    photo: { src: "/specimen-emerald.webp", alt: "Illustration of rough emerald crystals in their host rock" },
+    photo: { src: "/polished-gemstones.webp", alt: "Illustration of loose faceted emerald, ruby and sapphire in daylight" },
     sectionTitle: "Gemstone enquiries",
     cards: [
       { title: "Buy gemstones", text: "Specify the stone, form, weight, colour, treatment and delivery timing.", href: "/gemstones/#gem-buy", action: "Request a quote" },
       { title: "Supply gemstones", text: "Share your stock, available quantities and any origin or lab documentation.", href: "/gemstones/#gem-sell", action: "Introduce your supply" },
-      { title: "Browse listings", text: "Check the marketplace for approved listings. Ask about tanzanite, sapphire, ruby or emerald.", href: "/gemstones/#market-listings-title", action: "View the marketplace" },
+      { title: "Browse listings", text: "Check the marketplace for approved listings. Ask about tanzanite, sapphire, ruby or emerald.", href: "/gemstones/#market-listings-title", action: "Browse the catalogue" },
     ],
   },
   "investment-opportunities": {
@@ -133,6 +133,14 @@ export default async function OpportunityPage({ params }: Props) {
           <div className="commercial-heading-copy">
             <h1>{detail.title}</h1>
             <p>{detail.lead}</p>
+            {section === "gold" && <div className="commercial-quick-links">
+              <a href="#purchase-payment">Purchase and payment <span aria-hidden="true">↓</span></a>
+              <a href="#cadastre-maps">Official cadastre maps <span aria-hidden="true">↓</span></a>
+            </div>}
+            {section === "gemstones" && <div className="commercial-quick-links">
+              <a href="#gem-buy">Request a quote <span aria-hidden="true">↓</span></a>
+              <a href="#gem-sell">Sell gemstones <span aria-hidden="true">↓</span></a>
+            </div>}
           </div>
           {detail.photo && (
             <div className="commercial-heading-photo">
@@ -149,6 +157,7 @@ export default async function OpportunityPage({ params }: Props) {
             <div
               className="commercial-action-grid"
               data-three={detail.cards.length === 3}
+              data-gemstones={section === "gemstones"}
               data-investor={section === "investor-centre"}
             >
               {detail.cards.map(({ title, text, href, action }) => (
@@ -179,9 +188,21 @@ export default async function OpportunityPage({ params }: Props) {
             <p className="commercial-note">Terms are agreed per transaction after review.</p>
           </section>
         )}
+        {(section === "gold" || section === "investment-opportunities") && <Cadastre />}
+        {section === "gemstones" && (
+          <section className="cut-stone-section" aria-labelledby="cut-stone-title">
+            <div className="cut-stone-photo">
+              <Image src={sitePath("/faceted-garnets.webp")} alt="Illustration of faceted garnets and tanzanite on gemstone parcel paper" fill sizes="(max-width: 680px) 100vw, 50vw" />
+            </div>
+            <div className="cut-stone-copy">
+              <h2 id="cut-stone-title">Faceted and polished gemstones</h2>
+              <p>Tell us the stone, colour, cut and carat range you want. For matching sets or wholesale quantities, include size tolerances and any treatment or lab report requirements.</p>
+              <a className="commercial-link" href="#gem-buy">Request a sourcing quote <span aria-hidden="true">→</span></a>
+            </div>
+          </section>
+        )}
         {(section === "gold" || section === "gemstones") && <CommercialCatalogue section={section} />}
         {(section === "gold" || section === "gemstones" || section === "investment-opportunities" || section === "partnerships") && <CommercialForms section={section} />}
-        {(section === "gold" || section === "investment-opportunities") && <Cadastre />}
         {section === "market-intelligence" && <MarketIntelligence />}
         {(section === "privacy" || section === "terms") && <CommercialPolicy section={section} />}
         {section === "admin" && <AdminConsole />}
