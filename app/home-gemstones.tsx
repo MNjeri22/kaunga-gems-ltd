@@ -5,6 +5,7 @@ import { useState } from "react";
 import { sitePath } from "./site-path";
 
 const gemstones = [
+  { name: "Polished gems", image: "/polished-gemstones.webp", alt: "Illustration of faceted emerald, ruby and sapphire on ivory linen" },
   { name: "Emerald", image: "/specimen-emerald.webp", alt: "Illustration of an emerald in a natural rock setting" },
   { name: "Tsavorite garnet", image: "/specimen-tsavorite.webp", alt: "Illustration of a green tsavorite garnet in a natural rock setting" },
   { name: "Ruby", image: "/specimen-ruby.webp", alt: "Illustration of a ruby in a natural rock setting" },
@@ -21,7 +22,7 @@ export default function HomeGemstones() {
       <div className="home-gemstone-copy">
         <p className="home-company">Gemstone Trading</p>
         <h2 id="gemstone-gallery-title">Featured gemstones</h2>
-        <p>Explore rough stones and tell us what you’re looking to source.</p>
+        <p>Explore rough and faceted stones and tell us what you’re looking to source.</p>
         <div className="home-gemstone-options" role="group" aria-label="Choose a gemstone image">
           {gemstones.map((stone) => (
             <button key={stone.name} type="button" aria-pressed={stone === current}

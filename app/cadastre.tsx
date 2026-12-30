@@ -22,14 +22,18 @@ const maps = [
 export default function Cadastre() {
   return (
     <section className="commercial-maps" id="cadastre-maps" aria-labelledby="cadastre-heading">
-      <h2 className="commercial-section-title" id="cadastre-heading">Mining cadastre maps</h2>
+      <div className="commercial-map-heading">
+        <h2 className="commercial-section-title" id="cadastre-heading">Mining cadastre maps</h2>
+        <p>Open the official map or licence portal for the country you’re researching.</p>
+      </div>
       <ul className="commercial-map-grid">
         {maps.map(({ country, authority, description, href }) => (
           <li key={country}>
             <a href={href}>
               <span className="commercial-map-authority">{authority}</span>
-              <strong>{country} <span aria-hidden="true">↗</span></strong>
+              <strong>{country}</strong>
               <span>{description}</span>
+              <span className="commercial-map-link">Open official resource <span aria-hidden="true">↗</span></span>
             </a>
           </li>
         ))}

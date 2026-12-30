@@ -297,3 +297,127 @@
     border-top: 1px solid var(--section-line);
   }
 }
+
+.commercial-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin-top: 1.35rem;
+}
+.commercial-quick-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  min-height: 44px;
+  padding: .5rem .8rem;
+  border: 1px solid #c6a13a9c;
+  color: #f4e7c8;
+  font-size: .83rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.commercial-quick-links a:hover { background: #ffffff15; }
+
+.commercial-purchase,
+.commercial-maps {
+  padding: clamp(1.25rem, 3.7vw, 3.15rem);
+  border: 1px solid #ddd0b0;
+  border-top: 3px solid var(--gold);
+}
+.commercial-purchase { background: #f0ede3; }
+.commercial-maps {
+  background: #003b2b;
+  color: #fffdf6;
+  border-color: #b59a5e;
+}
+.commercial-map-heading { margin-bottom: 1.35rem; }
+.commercial-map-heading .commercial-section-title { margin-bottom: .3rem; }
+.commercial-map-heading p, .commercial-maps .commercial-note { color: #e0e9e3; }
+.commercial-steps, .commercial-map-grid { gap: .85rem; border: 0; }
+.commercial-steps li, .commercial-steps li + li,
+.commercial-map-grid li, .commercial-map-grid li + li {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.commercial-steps li, .commercial-steps li + li {
+  position: relative;
+  padding: 1.35rem;
+  background: #fffdfa;
+  border: 1px solid #ded9cc;
+}
+.commercial-steps li::before {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  margin-bottom: .85rem;
+  border-radius: 100%;
+  color: #fffdf6;
+  background: #006b50;
+  font-size: .76rem;
+}
+.commercial-map-grid a {
+  height: 100%;
+  grid-template-rows: auto auto 1fr auto;
+  gap: .5rem;
+  padding: clamp(1rem, 2.25vw, 1.55rem);
+  border: 1px solid #ebd3a06b;
+  background: #134b3b;
+}
+.commercial-map-grid a:hover { background: #1c5544; }
+.commercial-map-grid strong { font-size: clamp(1.4rem, 2.35vw, 2.02rem); }
+.commercial-map-grid a > span { color: #ecf2ed; }
+.commercial-map-grid a > .commercial-map-authority { color: #f1dba7; font-size: .74rem; }
+.commercial-map-grid a > .commercial-map-link {
+  margin-top: .55rem;
+  padding-top: .68rem;
+  border-top: 1px solid #ebd3a06b;
+  color: #f6e0ac;
+  font-weight: 700;
+}
+
+.commercial-action-grid[data-gemstones="true"] { gap: clamp(.85rem, 2vw, 1.35rem); }
+.commercial-action-grid[data-gemstones="true"] .commercial-action {
+  border-top: 3px solid var(--gold);
+  background: #fff;
+  box-shadow: 0 .4rem 1.3rem #003b2b0c;
+}
+.commercial-action-grid[data-gemstones="true"] .commercial-action:nth-child(2) {
+  background: #edf4ef;
+}
+.commercial-action-grid[data-gemstones="true"] .commercial-action:last-child {
+  background: #003b2b;
+  color: #fff;
+}
+.commercial-action-grid[data-gemstones="true"] .commercial-action:last-child p { color: #e5efe9; }
+.commercial-action-grid[data-gemstones="true"] .commercial-link {
+  padding-inline: .68rem;
+  border: 1px solid #006b5065;
+  color: #004c3b;
+  text-decoration: none;
+}
+.commercial-action-grid[data-gemstones="true"] .commercial-link:hover { background: #e2ede6; }
+.commercial-action-grid[data-gemstones="true"] .commercial-action:last-child .commercial-link {
+  border-color: #efd9aa;
+  background: #efd9aa;
+  color: #1e2b24;
+}
+.commercial-action-grid[data-gemstones="true"] .commercial-action:last-child .commercial-link:focus-visible {
+  outline-color: #fff;
+}
+.cut-stone-section {
+  display: grid;
+  grid-template-columns: 1.06fr .94fr;
+  background: #f0ede3;
+  border: 1px solid #ddd4c0;
+}
+.cut-stone-photo { position: relative; min-height: 19rem; }
+.cut-stone-photo img { object-fit: cover; }
+.cut-stone-copy { padding: clamp(1.35rem, 3.2vw, 2.75rem); align-self: center; }
+.cut-stone-copy h2 { font-size: clamp(1.7rem, 3.1vw, 2.85rem); }
+.cut-stone-copy p { color: var(--section-muted); margin-block: .65rem; }
+@media (max-width: 760px) {
+  .commercial-steps, .commercial-map-grid, .cut-stone-section { grid-template-columns: 1fr; }
+  .cut-stone-photo { min-height: 0; aspect-ratio: 1.55; }
+}
