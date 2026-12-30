@@ -1,20 +1,13 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "../seo";
 import Image from "next/image";
-import { companyName, contact, managingDirector } from "../company";
+import { companyName, managingDirector } from "../company";
 import { fieldPhotos } from "../field-photos";
 import { sitePath } from "../site-path";
 import IntroVideos from "./intro-videos";
 import Slideshow from "./slideshow";
 import "./about.css";
 
-const title = "About Us | " + companyName;
-const description = "Meet Kaunga & Son Gems Limited, a Kenyan company focused on gemstone trading, gold enquiries and commercial partnerships.";
-
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website", locale: "en_KE" },
-};
+export const metadata = pageMetadata("/about/", "About Us", "Meet Kaunga & Son Gems Limited, a Kenyan company focused on gemstone trading, gold enquiries and commercial partnerships.");
 
 const tradeRoutes = [
   { title: "Gemstone Trading", href: "/gemstones/", photo: fieldPhotos.gems },
@@ -51,7 +44,7 @@ export default function About() {
       <section className="shell company-section" aria-labelledby="story-heading">
         <div className="company-section-heading">
           <h2 id="story-heading">Our Story</h2>
-          <p>Gemstone trading is the foundation of our business. From Kitengela and Voi, we work with buyers in Kenya and abroad and welcome gold and commercial partnership enquiries.</p>
+          <p>Gemstone trading is the foundation of our business. Based in Kenya, we work with buyers locally and abroad and welcome enquiries about gold and commercial partnerships.</p>
         </div>
         <div className="company-trades">
           {tradeRoutes.map(({ title, href, photo }) => (
@@ -62,8 +55,12 @@ export default function About() {
           ))}
         </div>
         <div className="company-values">
-          <h3>How we work</h3>
-          <p>We share what we can verify, explain what documents are needed and treat buyers, suppliers and partners with respect.</p>
+          <h3>Beauty, Value and Legacy</h3>
+          <p>Beauty begins with the stones and the people who work with them. Value comes from clear specifications, transparent documentation and fair commercial terms. Legacy means building business relationships that can endure.</p>
+        </div>
+        <div className="platform-grid">
+          <article className="platform-panel"><h3>Proposed mission</h3><p>Connect buyers, suppliers and partners to gemstone and precious resource opportunities through clear communication and responsible sourcing.</p></article>
+          <article className="platform-panel"><h3>Proposed vision</h3><p>Build lasting international trading relationships around African gemstones and responsibly sourced precious resources.</p></article>
         </div>
       </section>
 
@@ -81,7 +78,7 @@ export default function About() {
         <div className="shell company-contact-grid">
           <h2 id="about-partners">Work with us</h2>
           <div className="company-contact-actions">
-            <a className="company-action" href={contact("Commercial partnership inquiry")}>Discuss a partnership <span aria-hidden="true">↗</span></a>
+            <a className="company-action" href={sitePath("/partnerships/#partnership")}>Discuss a partnership <span aria-hidden="true">↗</span></a>
             <a className="company-contact-link" href={sitePath("/investor-centre/")}>Investor Centre <span aria-hidden="true">↗</span></a>
           </div>
         </div>

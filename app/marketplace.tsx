@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import EnquiryForm from "./enquiry-form";
-import publishedCatalogue from "./marketplace-catalogue.json";
+import Catalogue from "./catalogue";
 import { sitePath } from "./site-path";
 import "./marketplace.css";
 
@@ -37,31 +37,8 @@ const tradeCategories = [
   { title: "Gemstones", image: "/specimen-tsavorite.webp", alt: "Rough green tsavorite crystals in natural host rock", options: tradeOptions.slice(2) },
 ] as const;
 
-type Listing = {
-  id: string;
-  material: "gold" | "gemstones";
-  name: string;
-  form: string;
-  origin: string;
-  quantity: string;
-  specification: string;
-  availability: "Available" | "Under enquiry" | "Sold";
-};
-
-function isListing(value: unknown): value is Listing {
-  if (!value || typeof value !== "object") return false;
-  const listing = value as Partial<Listing>;
-  return (listing.material === "gold" || listing.material === "gemstones")
-    && (listing.availability === "Available" || listing.availability === "Under enquiry" || listing.availability === "Sold")
-    && [listing.id, listing.name, listing.form, listing.origin, listing.quantity, listing.specification]
-      .every((field) => typeof field === "string" && field.trim().length > 0);
-}
-
-const publishedListings = (publishedCatalogue.listings as unknown[]).filter(isListing);
-
 export default function Marketplace() {
   const [selected, setSelected] = useState<(typeof tradeOptions)[number]>();
-  const [filter, setFilter] = useState("all");
 
   useEffect(() => {
     function selectFromHash() {
@@ -73,8 +50,6 @@ export default function Marketplace() {
     window.addEventListener("hashchange", selectFromHash);
     return () => window.removeEventListener("hashchange", selectFromHash);
   }, []);
-
-  const listings = publishedListings.filter((listing) => filter === "all" || listing.material === filter);
 
   return (
     <div className="marketplace">
@@ -108,47 +83,11 @@ export default function Marketplace() {
         <section className="market-intake" aria-labelledby="trade-form-title">
           <h2 id="trade-form-title">{selected.action}</h2>
           <p>{selected.details} Add your business details and list any supporting records available.</p>
-          <EnquiryForm enquiryType={selected.id} />
+          <EnquiryForm enquiryType={selected.id} compact />
         </section>
       )}
 
-      <section className="market-listings" aria-labelledby="market-listings-title">
-        <h2 id="market-listings-title">Approved listings</h2>
-        {publishedListings.length === 0 ? (
-          <p>No listings are currently published.</p>
-        ) : (
-          <>
-            <label className="market-filter">
-              Material
-              <select value={filter} onChange={(event) => setFilter(event.target.value)}>
-                <option value="all">All materials</option>
-                <option value="gold">Gold</option>
-                <option value="gemstones">Gemstones</option>
-              </select>
-            </label>
-            {listings.length === 0 && <p>No approved listings for this material.</p>}
-            <div className="market-listing-grid">
-              {listings.map((listing) => (
-                <article key={listing.id}>
-                  <h3>{listing.name}</h3>
-                  <dl className="market-specs">
-                    <dt>Reference</dt><dd>{listing.id}</dd>
-                    <dt>Form</dt><dd>{listing.form}</dd>
-                    <dt>Origin</dt><dd>{listing.origin}</dd>
-                    <dt>Quantity</dt><dd>{listing.quantity}</dd>
-                    <dt>Specification</dt><dd>{listing.specification}</dd>
-                    <dt>Availability</dt><dd>{listing.availability}</dd>
-                  </dl>
-                  {listing.availability !== "Sold" &&
-                    <a className="resource-text-link" href={listing.material === "gold" ? "#gold-buy" : "#gem-buy"}>
-                      Request a Quote
-                    </a>}
-                </article>
-              ))}
-            </div>
-          </>
-        )}
-      </section>
+      <Catalogue />
 
       <section className="market-document-access" aria-labelledby="supplier-upload-title">
         <div>

@@ -7,7 +7,7 @@ import { sitePath } from "../site-path";
 import "./about.css";
 
 const slides = [
-  { ...fieldPhotos.gems, title: "Gemstone sorting" },
+  { src: "/rough-garnet-sorting.webp", title: "Gemstone sorting", alt: "Illustration of rough garnets being sorted by hand" },
   { src: "/specimen-tsavorite.webp", title: "Tsavorite", alt: "Rough green tsavorite garnets in host rock" },
   { src: "/specimen-emerald.webp", title: "Emerald", alt: "Rough emerald crystals in host rock" },
   { src: "/specimen-ruby.webp", title: "Ruby", alt: "Rough ruby crystals in host rock" },

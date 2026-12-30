@@ -4,8 +4,11 @@ import { notFound } from "next/navigation";
 import IntroVideos from "../about/intro-videos";
 import Slideshow from "../about/slideshow";
 import Cadastre from "../cadastre";
-import { companyName, email, locations, phoneNumbers } from "../company";
+import { email, locations, phoneNumbers } from "../company";
 import EnquiryForm from "../enquiry-form";
+import { CommercialCatalogue, CommercialForms, CommercialPolicy, MarketIntelligence } from "../commercial-additions";
+import { breadcrumbs, pageMetadata } from "../seo";
+import AdminConsole from "../admin-console";
 import { fieldPhotos } from "../field-photos";
 import Marketplace from "../marketplace";
 import { sitePath } from "../site-path";
@@ -15,16 +18,20 @@ type Card = { title: string; text: string; href: string; action: string };
 type Page = { title: string; lead: string; photo?: { src: string; alt: string }; cards?: Card[]; sectionTitle?: string; note?: string };
 
 const pages: Record<string, Page> = {
+  "market-intelligence": { title: "Market Intelligence", lead: "Gold benchmarks, gemstone education and resources for commercial due diligence." },
+  privacy: { title: "Website Privacy", lead: "How we use information you share when contacting Kaunga & Son Gems Ltd." },
+  terms: { title: "Website Terms", lead: "How to use the information and enquiry services on this website." },
+  admin: { title: "Administration", lead: "Manage commercial enquiries, listings and document access." },
   gold: {
     title: "Gold Opportunities",
     lead: "Gold purchase, supply and project enquiries.",
     photo: { src: "/editorial-gold.webp", alt: "Illustration of gloved hands inspecting gold-bearing rock" },
     sectionTitle: "Gold enquiries",
     cards: [
-      { title: "Buy gold", text: "Share the form, purity, quantity and delivery details you need.", href: "/suppliers-buyers/#gold-buy", action: "Purchase enquiry" },
-      { title: "Supply gold", text: "Introduce your business, available supply and origin documents.", href: "/suppliers-buyers/#gold-supply", action: "Supply enquiry" },
-      { title: "Finance a proposal", text: "Outline your capital range, preferred geography and investment structure.", href: "/contact/#gold-investment", action: "Investment enquiry" },
-      { title: "Propose a joint venture", text: "Share the site, project stage and partnership you’re looking for.", href: "/contact/#partnership", action: "Partnership enquiry" },
+      { title: "Buy gold", text: "Share the form, purity, quantity and delivery details you need.", href: "/gold/#gold-buy", action: "Purchase enquiry" },
+      { title: "Supply gold", text: "Introduce your business, available supply and origin documents.", href: "/gold/#gold-supply", action: "Supply enquiry" },
+      { title: "Finance a proposal", text: "Outline your capital range, preferred geography and investment structure.", href: "/investment-opportunities/#gold-investment", action: "Investment enquiry" },
+      { title: "Propose a joint venture", text: "Share the site, project stage and partnership you’re looking for.", href: "/partnerships/#partnership", action: "Partnership enquiry" },
     ],
   },
   gemstones: {
@@ -33,9 +40,9 @@ const pages: Record<string, Page> = {
     photo: { src: "/specimen-emerald.webp", alt: "Illustration of rough emerald crystals in their host rock" },
     sectionTitle: "Gemstone enquiries",
     cards: [
-      { title: "Buy gemstones", text: "Specify the stone, form, weight, colour, treatment and delivery timing.", href: "/suppliers-buyers/#gem-buy", action: "Request a quote" },
-      { title: "Supply gemstones", text: "Share your stock, available quantities and any origin or lab documentation.", href: "/suppliers-buyers/#gem-sell", action: "Introduce your supply" },
-      { title: "Browse listings", text: "Check the marketplace for approved listings. Ask about tanzanite, sapphire, ruby or emerald.", href: "/suppliers-buyers/#market-listings-title", action: "View the marketplace" },
+      { title: "Buy gemstones", text: "Specify the stone, form, weight, colour, treatment and delivery timing.", href: "/gemstones/#gem-buy", action: "Request a quote" },
+      { title: "Supply gemstones", text: "Share your stock, available quantities and any origin or lab documentation.", href: "/gemstones/#gem-sell", action: "Introduce your supply" },
+      { title: "Browse listings", text: "Check the marketplace for approved listings. Ask about tanzanite, sapphire, ruby or emerald.", href: "/gemstones/#market-listings-title", action: "View the marketplace" },
     ],
   },
   "investment-opportunities": {
@@ -44,12 +51,12 @@ const pages: Record<string, Page> = {
     photo: fieldPhotos.equipment,
     sectionTitle: "Investment enquiries",
     cards: [
-      { title: "Trade finance", text: "Outline the sourcing activity, capital range and financing structure.", href: "/contact/#gold-investment", action: "Submit a finance proposal" },
-      { title: "Prospecting and mine development", text: "Include the site, licence, exploration stage, work plan and budget.", href: "/contact/#gold-investment", action: "Introduce a project" },
-      { title: "Equipment investment", text: "Propose excavators, crushers or pumps. Include costs, maintenance and operating responsibilities.", href: "/contact/#gold-investment", action: "Discuss equipment investment" },
+      { title: "Trade finance", text: "Outline the sourcing activity, capital range and financing structure.", href: "/investment-opportunities/#gold-investment", action: "Submit a finance proposal" },
+      { title: "Prospecting and mine development", text: "Include the site, licence, exploration stage, work plan and budget.", href: "/investment-opportunities/#gold-investment", action: "Introduce a project" },
+      { title: "Equipment investment", text: "Propose excavators, crushers or pumps. Include costs, maintenance and operating responsibilities.", href: "/investment-opportunities/#gold-investment", action: "Discuss equipment investment" },
       { title: "Strategic collaboration", text: "Explore a joint venture, market access, technical support or long-term sourcing.", href: "/partnerships/", action: "Explore partnerships" },
     ],
-    note: "We review each proposal individually. Investment returns are not guaranteed.",
+    note: "We review proposals individually. Investment discussions are subject to due diligence and carry risk.",
   },
   "suppliers-buyers": {
     title: "Gold & Gemstone Marketplace",
@@ -61,9 +68,9 @@ const pages: Record<string, Page> = {
     photo: { src: "/editorial-field.webp", alt: "Illustration of a mining landscape" },
     sectionTitle: "Ways to partner",
     cards: [
-      { title: "Sourcing and distribution", text: "Describe your materials, markets and proposed scope.", href: "/contact/#partnership", action: "Propose a sourcing partnership" },
-      { title: "Projects and joint ventures", text: "Share the location, project stage, parties and responsibilities.", href: "/contact/#partnership", action: "Propose a joint venture" },
-      { title: "Equipment and site services", text: "Outline your region and capacity for excavation, crushing, pumping or other site services.", href: "/contact/#partnership", action: "Propose an equipment partnership" },
+      { title: "Sourcing and distribution", text: "Describe your materials, markets and proposed scope.", href: "/partnerships/#partnership", action: "Propose a sourcing partnership" },
+      { title: "Projects and joint ventures", text: "Share the location, project stage, parties and responsibilities.", href: "/partnerships/#partnership", action: "Propose a joint venture" },
+      { title: "Equipment and site services", text: "Outline your region and capacity for excavation, crushing, pumping or other site services.", href: "/partnerships/#partnership", action: "Propose an equipment partnership" },
     ],
   },
   media: {
@@ -78,7 +85,7 @@ const pages: Record<string, Page> = {
       { title: "Private Investor Portal", text: "Sign in with your approved account or request access.", href: "/investor-portal/", action: "Open Investor Portal" },
       { title: "Company profile", text: "An overview of our business, leadership and locations.", href: "/kaunga-company-profile.pdf", action: "Download profile (PDF)" },
       { title: "Presentations and summaries", text: "Request the materials you need for an opportunity under review.", href: "/contact/#documents", action: "Request investor materials" },
-      { title: "Project proposals", text: "Discuss a potential investment or project collaboration.", href: "/contact/#gold-investment", action: "Submit an investment proposal" },
+      { title: "Project proposals", text: "Discuss a potential investment or project collaboration.", href: "/investment-opportunities/#gold-investment", action: "Submit an investment proposal" },
       { title: "Due diligence", text: "Ask about registration, licences, provenance or export records.", href: "/contact/#documents", action: "Discuss documentation" },
     ],
   },
@@ -95,23 +102,26 @@ const purchaseSteps = [
 ];
 
 export function generateStaticParams() {
-  return Object.keys(pages).map((section) => ({ section }));
+  return Object.keys(pages).filter((section) => section !== "admin" || process.env.NEXT_PUBLIC_KAUNGA_PLATFORM === "true").map((section) => ({ section }));
 }
 
 type Props = { params: Promise<{ section: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const page = pages[(await params).section];
-  return page ? { title: page.title + " | " + companyName, description: page.lead } : {};
+  const { section } = await params;
+  if (!Object.hasOwn(pages, section)) return {};
+  const page = pages[section];
+  return { ...pageMetadata("/" + section + "/", page.title, page.lead), ...(section === "admin" ? { robots: { index: false, follow: false } } : {}) };
 }
 
 export default async function OpportunityPage({ params }: Props) {
   const { section } = await params;
+  if (!Object.hasOwn(pages, section) || (section === "admin" && process.env.NEXT_PUBLIC_KAUNGA_PLATFORM !== "true")) notFound();
   const detail = pages[section];
-  if (!detail) notFound();
 
   return (
     <main id="main" className="resources-site commercial-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs("/" + section + "/", detail.title)).replace(/</g, "\\u003c") }} />
       <header className="commercial-heading" data-photo={Boolean(detail.photo)}>
         <div className="shell commercial-heading-inner">
           <div className="commercial-heading-copy">
@@ -163,12 +173,17 @@ export default async function OpportunityPage({ params }: Props) {
             <p className="commercial-note">Terms are agreed per transaction after review.</p>
           </section>
         )}
+        {(section === "gold" || section === "gemstones") && <CommercialCatalogue section={section} />}
+        {(section === "gold" || section === "gemstones" || section === "investment-opportunities" || section === "partnerships") && <CommercialForms section={section} />}
         {(section === "gold" || section === "investment-opportunities") && <Cadastre />}
+        {section === "market-intelligence" && <MarketIntelligence />}
+        {(section === "privacy" || section === "terms") && <CommercialPolicy section={section} />}
+        {section === "admin" && <AdminConsole />}
         {section === "suppliers-buyers" && <Marketplace />}
         {section === "media" && <div className="about-media commercial-media"><IntroVideos /><Slideshow /></div>}
         {section === "contact" && (
           <div className="commercial-contact">
-            <EnquiryForm />
+            <EnquiryForm compact />
             <aside className="commercial-contact-details" aria-label="Company contact details">
               <h2>Get in touch</h2>
               <a href={"mailto:" + email}>{email}</a>
@@ -178,7 +193,7 @@ export default async function OpportunityPage({ params }: Props) {
               <h3>Our locations</h3>
               <ul className="commercial-location-list">
                 {locations.map(({ town, county }) => (
-                  <li key={town}><strong>{town}</strong><span>{county}, Kenya</span></li>
+                  <li key={town}><strong>{town}</strong><span>{county}, Kenya</span> <a href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(town + ", " + county + ", Kenya")}>View town on map</a></li>
                 ))}
               </ul>
             </aside>
