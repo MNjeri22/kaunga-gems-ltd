@@ -1,12 +1,3 @@
 {
-  "listings": [
-    {
-      "id": "KSG-DEMO-ADMIN",
-      "name": "Dashboard demonstration sample (not for sale)",
-      "specification": "Demonstration record for the Kaunga listing publication workflow. No commercial stock, price or quotation is offered for this sample.",
-      "category": "Garnet",
-      "material": "gemstones",
-      "availability": "Under enquiry"
-    }
-  ]
+  "listings": []
 }
