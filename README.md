@@ -1,20 +1,56 @@
 # Kaunga & Son Gems Limited
 
-Phase 3 homepage, built with Next.js, React and TypeScript.
+A Next.js and TypeScript website for gemstone trading, gold sourcing and commercial partnerships. The public website and the administration server have different deployment requirements.
 
-## Run locally
+## Public website on GitHub Pages
 
-Requires Node.js 20.9 or newer.
+The existing Pages workflow builds a static export on pushes to main. It also supports the approved catalogue publish and unpublish workflow. Only the approved catalogue JSON is exported. The Google tracker, supplier upload and investor room are managed separately with their existing permissions.
 
 ```sh
 npm ci
-npm run dev
+npm run typecheck
+GITHUB_PAGES=true NEXT_PUBLIC_BASE_PATH=/kaunga-gems-ltd npm run build
 ```
 
-Open http://localhost:3000. Use `npm run build` and `npm start` for the production build. Use `npm run typecheck` to check TypeScript.
+To review the export locally, copy the build into an HTTP server's `kaunga-gems-ltd` directory. The export can be checked without credentials. Use approved company imagery where available, and identify illustrative imagery in accessible descriptions.
 
-## Phase 3 review
+## Server mode
 
-The homepage is self-contained. Navigation links lead to homepage sections for review. Gold has a single navigation entry, with buyer, supplier and investor inquiry links grouped together. These inquiry links open the visitor’s email application. The dedicated Gold page and its forms are scheduled for Phase 6.
+Server mode supports native enquiries, enquiry review, assignment and follow-up, catalogue editing and publishing, investor document access, and recording newsletter opt-ins. It uses Supabase Auth, PostgreSQL and a private storage bucket. Run the schema once in a new Kaunga-owned Supabase project.
 
-The hero and media use illustrative imagery. The card-derived wordmark is provisional until the original artwork is available. Approved company videos, public profiles, exact map pins and WhatsApp details will be added when supplied.
+| Setting | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_KAUNGA_PLATFORM=true` | Enables native forms and platform routes at build and runtime. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical website URL, ending in a slash. |
+| `KAUNGA_ORIGIN` | Same-origin HTTPS address of the Node server. Use `http://localhost:3000` for local development only. |
+| `SUPABASE_URL` | HTTPS project origin. |
+| `SUPABASE_AUTH_KEY` | Auth API client key. This server reads it, and the browser receives no keys. |
+| `SUPABASE_SERVICE_ROLE_KEY` | Server-only key used by the API. Store it in the hosting provider's secret store. |
+| `PORT` | Node server port, defaults to 3000. |
+
+```sh
+npm ci
+npm run typecheck
+NEXT_PUBLIC_KAUNGA_PLATFORM=true npm run build
+node app/platform-server.mjs
+```
+
+Set the same public variables in the build and runtime environment. For development, start `node app/platform-server.mjs --dev` with the variables above. Production requires a Node host behind HTTPS. Use a dedicated Kaunga project, restrict network access to the origin where supported, and keep the GitHub Pages workflow until the new host is approved for cutover.
+
+### Accounts, documents and operations
+
+- Turn off public sign-up. Create and confirm approved accounts through Supabase Auth. Add their Auth UUID to `kaunga_users` with the intended role. Staff enrol a TOTP authenticator on first sign-in at `/admin/`. Admin API permissions require that factor and an active administrator role.
+- Add reviewed PDFs to the private `kaunga-restricted` bucket from an authorised admin workspace after scanning them. Record each file in `kaunga_documents` and set `cleared_for_access` after review. The dashboard grants or revokes access by document and user ID. Files are served through an authenticated route, and the API logs downloads. Existing Google Drive permissions remain independently managed.
+- The native catalogue uses its own approved records. Migrate public data only after review. Retain draft records, including KSG-001, in the current tracker until their fields are confirmed and migration is authorised. Drafts must be reviewed and approved before publishing. The API never returns unpublished records.
+- Back up PostgreSQL and storage through the provider. Test a restore before cutover. Schedule deletion of expired `kaunga_rate_limits` rows. Set an internal retention schedule for enquiries, documents and audit history. Have counsel review the public website terms and privacy copy before making any compliance claims.
+- Newsletter records are opt-ins only. Before sending campaigns, connect an approved mailing provider with unsubscribe handling. Analytics, Search Console, CRM, WhatsApp number verification, and live price licensing are separate provisioning items. No payments or funds custody are built into the release.
+
+### Verification checklist
+
+1. Verify all routes, section anchors, mobile navigation, keyboard focus and slideshow controls. Confirm test listings never appear in the approved catalogue.
+2. Inspect the sitemap, canonicals, meta descriptions and public download. Verify the configured domain in Search Console when available.
+3. Test the existing Google Forms and private Drive paths using accounts and synthetic data approved for the tracker.
+4. On a staging server with a fresh database, submit gold and gemstone enquiries, check the category and reference, update status and follow-up, and verify an audit event was recorded.
+5. Verify that anonymous accounts and inactive users cannot read administration data, that administrator access requires TOTP, and that unapproved investors cannot download restricted documents. Grant and revoke access, and verify immediate enforcement on subsequent requests.
+6. Create a draft listing, approve it, publish it and verify public display. Unpublish and verify removal. Check that concurrent edits reject stale versions.
+7. Verify HTTPS headers, scoped sessions, backup restoration and the upload scanning procedure before cutover.
