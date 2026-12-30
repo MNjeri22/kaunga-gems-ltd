@@ -3,16 +3,40 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import contract from "./platform-contract.json";
 import { sitePath } from "./site-path";
+import "./admin.css";
 
 type Session = { email: string; role: string; assurance: string; factors: string[] };
 type Row = Record<string, unknown> & { id: string };
 type Enquiry = Row & { category: keyof typeof contract.categories; description: string; status: string; updated_at: string; details: Record<string, string> };
 type Listing = Row & { state: string; publication?: { status: string; target: string; run?: number } | null; material: string; facts: Record<string, string | string[]>; updated_at: string };
-type Panel = "enquiries" | "listings" | "events" | "documents" | "users";
+const panels = {
+  enquiries: { label: "Enquiries", title: "Commercial enquiries", description: "Review incoming requests, assign follow-up, and update their status." },
+  listings: { label: "Inventory", title: "Inventory and gold opportunities", description: "Create drafts, review details, and publish approved listings to the website." },
+  documents: { label: "Documents", title: "Restricted documents", description: "Manage access to approved investor documents." },
+  users: { label: "Accounts", title: "Account access", description: "Review administrator and investor accounts." },
+  events: { label: "Audit and follow-up", title: "Audit and follow-up", description: "Review recorded listing and enquiry activity." },
+} as const;
+type Panel = keyof typeof panels;
+type Result = { panel: Panel; page: number; revision: number; rows: Row[]; error?: string };
+type Save = (path: string, method: string, data: Record<string, unknown>) => Promise<void>;
+const noRows: Row[] = [];
 
-async function api<T>(path: string, method = "GET", data?: Record<string, unknown>) {
+function kenyaDate(value: unknown) {
+  if (typeof value !== "string" || Number.isNaN(Date.parse(value))) return "";
+  return new Intl.DateTimeFormat("en-KE", { dateStyle: "medium", timeZone: "Africa/Nairobi" }).format(new Date(value));
+}
+
+function StatusBadge({ text }: { text: string }) {
+  const tone = ["Received", "Approved", "Qualified", "Published", "Completed"].includes(text) ? "active"
+    : ["Under Review", "Verification Pending", "Negotiation", "Publishing"].includes(text) ? "pending"
+    : ["Declined", "Publication failed"].includes(text) ? "attention" : "neutral";
+  return <span className="admin-badge" data-tone={tone}>{text}</span>;
+}
+
+async function api<T>(path: string, method = "GET", data?: Record<string, unknown>, signal?: AbortSignal) {
   const response = await fetch(sitePath("/api/" + path), {
     method,
+    signal,
     headers: data ? { "Content-Type": "application/json" } : undefined,
     body: data ? JSON.stringify(data) : undefined,
     cache: "no-store",
@@ -106,7 +130,7 @@ function Authenticator({ session, load }: { session: Session; load: () => Promis
   </section>;
 }
 
-function ListingEditor({ listing, save }: { listing?: Listing; save: (path: string, method: string, data: Record<string, unknown>) => Promise<void> }) {
+function ListingEditor({ listing, save, busy }: { listing?: Listing; save: Save; busy: boolean }) {
   const [state, setState] = useState(listing?.state ?? "Draft");
   const editable = !listing || listing.state === "Draft" && state === "Draft";
   if (listing?.publication) {
@@ -114,16 +138,17 @@ function ListingEditor({ listing, save }: { listing?: Listing; save: (path: stri
     return <div className="platform-stack">
       <p>{status === "failed" ? "GitHub Pages did not confirm the release. Retry this publication or check the run." : "Waiting for GitHub Pages to confirm this publication."}</p>
       <div className="platform-controls">
-        <button type="button" onClick={() => void save("admin/listings/" + listing.id + "/publication", "POST", {})}>Check publication</button>
-        {status === "failed" && <button type="button" onClick={() => void save("admin/listings/" + listing.id, "PATCH", { state: target, updated_at: listing.updated_at })}>Retry publication</button>}
+        <button type="button" disabled={busy} onClick={() => void save("admin/listings/" + listing.id + "/publication", "POST", {})}>Check publication</button>
+        {status === "failed" && <button type="button" disabled={busy} onClick={() => void save("admin/listings/" + listing.id, "PATCH", { state: target, updated_at: listing.updated_at })}>Retry publication</button>}
         {run && <a href={"https://github.com/MNjeri22/kaunga-gems-ltd/actions/runs/" + run} target="_blank" rel="noopener noreferrer">View deployment</a>}
       </div>
     </div>;
   }
   const allowed = !listing ? ["Draft"] : listing.state === "Draft" ? ["Draft", "Approved", "Archived"] : listing.state === "Approved" ? ["Approved", "Published", "Draft", "Archived"] : listing.state === "Published" ? ["Published", "Draft", "Archived"] : ["Archived", "Draft"];
+  const changesPublicSite = Boolean(listing && listing.state !== state && (listing.state === "Published" || state === "Published"));
+  const action = !listing ? "Create draft" : state === "Published" && changesPublicSite ? "Publish to website" : changesPublicSite ? "Remove from website" : state === "Approved" && listing.state !== state ? "Approve listing" : "Save listing";
   return <form className="resource-form" onSubmit={(event) => {
     const data = formData(event);
-    if (listing && state !== listing.state && !window.confirm("Change " + listing.id + " from " + listing.state + " to " + state + "?")) return;
     void save(listing ? "admin/listings/" + encodeURIComponent(listing.id) : "admin/listings", listing ? "PATCH" : "POST", { ...data, updated_at: listing?.updated_at, state });
   }}>
     {!listing && <div className="resource-form-grid">
@@ -143,14 +168,18 @@ function ListingEditor({ listing, save }: { listing?: Listing; save: (path: stri
     {listing && !editable && <dl className="catalogue-facts">
       {contract.listingFields.filter((key) => listing.facts[key]).map((key) => <div key={key} style={{ display: "contents" }}><dt>{key}</dt><dd>{display(listing.facts[key])}</dd></div>)}
     </dl>}
-    <button type="submit" className="resource-button" disabled={listing?.state === state && !editable}>{listing ? "Save listing" : "Create draft"}</button>
+    {changesPublicSite && <label className="platform-check" key={state}>
+      <input type="checkbox" required />
+      <span>{state === "Published" ? "I confirm this listing is approved for public release." : "I confirm this listing should be removed from the public website."}</span>
+    </label>}
+    <button type="submit" className="resource-button" disabled={busy || listing?.state === state && !editable}>{action}</button>
   </form>;
 }
 
-function EnquiryEditor({ entry, save }: { entry: Enquiry; save: (path: string, method: string, data: Record<string, unknown>) => Promise<void> }) {
-  return <>
+function EnquiryEditor({ entry, save, busy }: { entry: Enquiry; save: Save; busy: boolean }) {
+  return <div className="admin-enquiry-detail">
     <dl className="catalogue-facts">
-      {["name", "organisation", "email", "country", "telephone", "created_at", "description"].filter((field) => entry[field]).map((field) => <div key={field} style={{ display: "contents" }}><dt>{field === "created_at" ? "Received" : field}</dt><dd>{display(entry[field])}</dd></div>)}
+      {["name", "organisation", "email", "country", "telephone", "created_at", "description"].filter((field) => entry[field]).map((field) => <div key={field} style={{ display: "contents" }}><dt>{field === "created_at" ? "Received" : field}</dt><dd>{field === "created_at" ? kenyaDate(entry[field]) : display(entry[field])}</dd></div>)}
       {Object.entries(entry.details).map(([field, value]) => <div key={field} style={{ display: "contents" }}><dt>{field}</dt><dd>{value}</dd></div>)}
     </dl>
     <form className="resource-form" onSubmit={(event) => void save("admin/enquiries/" + entry.id, "PATCH", { ...formData(event), updated_at: entry.updated_at })}>
@@ -158,31 +187,89 @@ function EnquiryEditor({ entry, save }: { entry: Enquiry; save: (path: string, m
       <label>Assigned representative<input name="assigned_to" maxLength={120} defaultValue={display(entry.assigned_to)} /></label>
       <label>Internal notes<textarea name="internal_notes" maxLength={4000} defaultValue={display(entry.internal_notes)} /></label>
       <label>Add a follow-up entry<textarea name="follow_up" maxLength={2000} placeholder="Record the action or outcome" /></label>
-      <button className="resource-button">Save enquiry</button>
+      <button className="resource-button" disabled={busy}>Save enquiry</button>
     </form>
-  </>;
+  </div>;
+}
+
+function AdminRecord({ panel, row, save, busy }: { panel: Panel; row: Row; save: Save; busy: boolean }) {
+  if (panel === "enquiries") {
+    const entry = row as Enquiry;
+    const category = contract.categories[entry.category];
+    return <details className="admin-record">
+      <summary>
+        <span className="admin-record-label"><strong>{display(entry.name)}</strong><small>{display(entry.reference)}</small></span>
+        <span className="admin-record-context">{category}<small>{kenyaDate(entry.created_at)}</small></span>
+        <StatusBadge text={entry.status} />
+      </summary>
+      <div className="admin-record-detail"><EnquiryEditor key={entry.updated_at} entry={entry} save={save} busy={busy} /></div>
+    </details>;
+  }
+  if (panel === "listings") {
+    const listing = row as Listing;
+    const status = listing.publication ? listing.publication.status === "failed" ? "Publication failed" : "Publishing" : listing.state;
+    return <details className="admin-record">
+      <summary>
+        <span className="admin-record-label"><strong>{display(listing.facts.name)}</strong><small>{listing.id}</small></span>
+        <span className="admin-record-context">{listing.material === "gold" ? "Gold" : "Gemstones"}<small>{kenyaDate(listing.updated_at)}</small></span>
+        <StatusBadge text={status} />
+      </summary>
+      <div className="admin-record-detail"><ListingEditor key={listing.updated_at} listing={listing} save={save} busy={busy} /></div>
+    </details>;
+  }
+  const heading = panel === "documents" ? display(row.title) : panel === "users" ? display(row.role) : display(row.state);
+  return <article className="admin-record admin-record-detail">
+    <h3>{heading}</h3>
+    <dl className="catalogue-facts">
+      {Object.entries(row).filter(([field, value]) => field !== "storage_path" && display(value)).map(([field, value]) => (
+        <div style={{ display: "contents" }} key={field}><dt>{field.replaceAll("_", " ")}</dt><dd>{display(value)}</dd></div>
+      ))}
+    </dl>
+  </article>;
 }
 
 export default function AdminConsole() {
   const { session, pending, load } = useSession();
   const [panel, setPanel] = useState<Panel>("enquiries");
-  const [rows, setRows] = useState<Row[]>([]);
+  const [result, setResult] = useState<Result>();
   const [page, setPage] = useState(0);
+  const [revision, setRevision] = useState(0);
   const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("");
   const access = session?.role === "administrator" && session.assurance === "aal2";
+  const currentResult = result?.panel === panel && result.page === page ? result : undefined;
+  const rows = currentResult?.rows ?? noRows;
+  const loading = access && currentResult?.revision !== revision;
+  const typeHasStatus = panel === "enquiries" || panel === "listings";
+  const statusField = panel === "listings" ? "state" : "status";
+  const filtered = rows.filter((row) => {
+    const publishedName = panel === "listings" ? display((row as Listing).facts.name) : "";
+    const text = [row.reference, row.name, row.title, row.organisation, row.id, publishedName].map(display).join(" ").toLowerCase();
+    return (!statusFilter || row[statusField] === statusFilter) && text.includes(search.trim().toLowerCase());
+  });
+  const metrics = panel === "enquiries" ? [
+    ["Received", rows.filter((row) => row.status === "Received").length],
+    ["Under review", rows.filter((row) => row.status === "Under Review").length],
+    ["Verification pending", rows.filter((row) => row.status === "Verification Pending").length],
+  ] as const : [
+    ["Draft", rows.filter((row) => row.state === "Draft").length],
+    ["Approved", rows.filter((row) => row.state === "Approved").length],
+    ["Published", rows.filter((row) => row.state === "Published").length],
+  ] as const;
 
-  const refresh = useCallback(async () => {
+  useEffect(() => {
     if (!access) return;
-    setLoading(true);
-    setRows([]);
-    try { setRows(await api<Row[]>("admin/" + panel + "?page=" + page)); }
-    catch (error) { setMessage((error as Error).message); }
-    finally { setLoading(false); }
-  }, [access, panel, page]);
-
-  useEffect(() => { void refresh(); }, [refresh]);
+    const controller = new AbortController();
+    api<Row[]>("admin/" + panel + "?page=" + page, "GET", undefined, controller.signal)
+      .then((records) => {
+        if (!controller.signal.aborted) setResult({ panel, page, revision, rows: records });
+      }).catch((error: Error) => {
+        if (!controller.signal.aborted) setResult({ panel, page, revision, rows: [], error: error.message });
+      });
+    return () => controller.abort();
+  }, [access, panel, page, revision]);
 
   async function save(path: string, method: string, data: Record<string, unknown>) {
     if (busy) return;
@@ -190,51 +277,94 @@ export default function AdminConsole() {
     setMessage("");
     try {
       const saved = await api<{ state?: string; publication?: { status: string } | null }>(path, method, data);
-      setMessage(saved.publication?.status === "failed" ? "GitHub Pages did not confirm the release." : saved.publication ? "Publication requested. Check the listing for progress." : "Saved.");
-      await refresh();
+      setMessage(saved.publication?.status === "failed" ? "GitHub Pages did not confirm the release."
+        : saved.publication ? "Publication requested. Check the listing for progress."
+        : saved.state === "Published" ? "Listing published to the website." : "Saved.");
+      setRevision((version) => version + 1);
     } catch (error) { setMessage((error as Error).message); }
     finally { setBusy(false); }
   }
 
-  if (pending) return <p role="status">Checking access…</p>;
-  if (!session) return <SignIn load={load} />;
+  function switchPanel(id: Panel) {
+    setPanel(id);
+    setPage(0);
+    setResult(undefined);
+    setRevision((version) => version + 1);
+    setSearch("");
+    setStatusFilter("");
+    setMessage("");
+  }
 
-  return <div className="platform-stack">
-    <div className="home-closing-inner"><p>Signed in as {session.email}</p><SignOut load={load} /></div>
-    {session.role !== "administrator" ? <p role="status">This account has no administrator access.</p> : !access ? <Authenticator session={session} load={load} /> : <>
-      <div className="platform-controls" role="group" aria-label="Administration sections">
-        {([["enquiries","Enquiries"],["listings","Inventory and gold opportunities"],["documents","Documents"],["users","Accounts"],["events","Audit and follow-up"]] as const).map(([id, title]) =>
-          <button key={id} type="button" aria-pressed={panel === id} onClick={() => { setPanel(id); setPage(0); setMessage(""); }}>{title}</button>)}
+  if (!access) return <div className="admin-shell admin-locked">
+    <div className="admin-auth">
+      <p className="admin-brand-name">Kaunga &amp; Son Gems Ltd</p>
+      <h1>Administration</h1>
+      {pending ? <p role="status">Checking access…</p> : !session ? <SignIn load={load} /> : <>
+        {session.role !== "administrator" ? <p role="status">This account has no administrator access.</p> : <Authenticator session={session} load={load} />}
+        <SignOut load={load} />
+      </>}
+    </div>
+  </div>;
+
+  return <div className="admin-shell">
+    <aside className="admin-sidebar" aria-label="Kaunga administration">
+      <div className="admin-brand">
+        <img src={sitePath("/kaunga-wordmark.webp")} alt="" width="66" height="46" />
+        <span>Kaunga &amp; Son Gems<small>Administration</small></span>
       </div>
-      {message && <p role="status">{message}</p>}
-      {loading && <p role="status">Loading records…</p>}
-      {panel === "listings" && <details className="platform-panel"><summary>Create a draft listing</summary><ListingEditor save={save} /></details>}
-      {panel === "documents" && <form className="resource-form platform-panel" onSubmit={(event) => void save("admin/document_access", "POST", formData(event))}>
+      <nav aria-label="Administration sections">
+        {Object.entries(panels).map(([key, item]) => (
+          <button key={key} type="button" aria-pressed={panel === key} disabled={busy} onClick={() => switchPanel(key as Panel)}>
+            <span>{item.label}</span><span aria-hidden="true">›</span>
+          </button>
+        ))}
+      </nav>
+      <a className="admin-website-link" href="https://mnjeri22.github.io/kaunga-gems-ltd/" target="_blank" rel="noopener noreferrer">Public website <span aria-hidden="true">↗</span></a>
+    </aside>
+
+    <div className="admin-workspace">
+      <header className="admin-workspace-header">
+        <div><h1>{panels[panel].title}</h1><p>{panels[panel].description}</p></div>
+        <div className="admin-account"><span>{session.email}</span><SignOut load={load} /></div>
+      </header>
+      {message && <p className="admin-message" role="status">{message}</p>}
+      {typeHasStatus && currentResult && !currentResult.error && <section className="admin-overview" aria-label="Status on this page">
+        <h2>Status on this page</h2>
+        <dl>{metrics.map(([label, total]) => <div key={label}><dt>{label}</dt><dd>{total}</dd></div>)}</dl>
+      </section>}
+      {panel === "listings" && <details className="admin-record admin-create">
+        <summary>Create a draft listing</summary>
+        <div className="admin-record-detail"><ListingEditor save={save} busy={busy} /></div>
+      </details>}
+      {panel === "documents" && <form className="resource-form admin-record admin-record-detail" onSubmit={(event) => void save("admin/document_access", "POST", formData(event))}>
         <h2>Manage document access</h2>
-        <label>Document ID<input name="document_id" required maxLength={36} /></label>
-        <label>Account ID<input name="user_id" required maxLength={36} /></label>
-        <label>Access change<select name="action"><option value="grant">Grant access</option><option value="revoke">Revoke access</option></select></label>
+        <div className="resource-form-grid">
+          <label>Document ID<input name="document_id" required maxLength={36} /></label>
+          <label>Account ID<input name="user_id" required maxLength={36} /></label>
+          <label>Access change<select name="action"><option value="grant">Grant access</option><option value="revoke">Revoke access</option></select></label>
+        </div>
         <button className="resource-button" disabled={busy}>Save access</button>
       </form>}
-      {!loading && rows.length === 0 && <p>No records on this page.</p>}
-      {rows.map((row) => {
-        const key = String(row.id ?? row.user_id);
-        if (panel === "enquiries") {
-          const entry = row as Enquiry;
-          return <details className="platform-panel" key={key}><summary>{display(entry.reference)} · {contract.categories[entry.category]} · {entry.status}</summary><EnquiryEditor key={entry.updated_at} entry={entry} save={save} /></details>;
-        }
-        if (panel === "listings") {
-          const listing = row as Listing;
-          return <details className="platform-panel" key={key}><summary>{listing.id} · {display(listing.facts.name)} · {listing.material} · {listing.state}{listing.publication ? " · Publication " + listing.publication.status : ""}</summary><ListingEditor key={listing.updated_at} listing={listing} save={save} /></details>;
-        }
-        return <article className="platform-panel" key={key}><dl className="catalogue-facts">{Object.entries(row).filter(([field]) => field !== "storage_path").map(([field, value]) => <div style={{ display: "contents" }} key={field}><dt>{field.replaceAll("_", " ")}</dt><dd>{display(value)}</dd></div>)}</dl></article>;
-      })}
-      <div className="platform-controls">
-        <button type="button" disabled={loading || page === 0} onClick={() => setPage(page - 1)}>Previous page</button>
-        <span>Page {page + 1}</span>
-        <button type="button" disabled={loading || rows.length < 50} onClick={() => setPage(page + 1)}>Next page</button>
-      </div>
-    </>}
+      <section className="admin-results" aria-label={panels[panel].label + " records"} aria-busy={loading}>
+        {currentResult?.error && <p className="admin-message" role="status">{currentResult.error}</p>}
+        {typeHasStatus && rows.length > 0 && <div className="resource-form admin-filters">
+          <label>Search this page<input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Name or reference" /></label>
+          <label>Status<select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}>
+            <option value="">All statuses</option>{(panel === "listings" ? contract.listingStatuses : contract.statuses).map((value) => <option key={value}>{value}</option>)}
+          </select></label>
+        </div>}
+        {loading && <p className="admin-empty" role="status">Loading records…</p>}
+        {!loading && !currentResult?.error && filtered.length === 0 && <p className="admin-empty">{rows.length ? "No records match these filters." : "No records on this page."}</p>}
+        <div className="admin-records">
+          {filtered.map((row) => <AdminRecord key={panel + ":" + String(row.id ?? row.user_id ?? row.record_id)} panel={panel} row={row} save={save} busy={busy || loading} />)}
+        </div>
+        {(page > 0 || rows.length >= 50) && <div className="platform-controls admin-pagination">
+          <button type="button" disabled={loading || busy || page === 0} onClick={() => setPage(page - 1)}>Previous page</button>
+          <span>Page {page + 1}</span>
+          <button type="button" disabled={loading || busy || rows.length < 50} onClick={() => setPage(page + 1)}>Next page</button>
+        </div>}
+      </section>
+    </div>
   </div>;
 }
 
