@@ -17,14 +17,14 @@ export default function InvestorPortal() {
         <div className="shell section investor-portal-heading">
           <p className="resource-eyebrow">Investor Centre</p>
           <h1>Private Investor Portal</h1>
-          <p>Approved investors can sign in with the Google account invited by Kaunga &amp; Son Gems Limited.</p>
+          <p>Access materials shared with approved investors.</p>
         </div>
       </header>
 
       <section className="shell section resource-section investor-portal-grid" aria-label="Investor access options">
         <article className="investor-access-card">
           <h2>Document room</h2>
-          <p>Use the email address that received your invitation. If Google shows a different account, switch to the invited account.</p>
+          <p>Sign in with the Google account that received your invitation.</p>
           <a className="resource-button" href={documentRoomUrl} target="_blank" rel="noopener noreferrer">
             Sign In to Google Drive
           </a>
@@ -32,7 +32,7 @@ export default function InvestorPortal() {
 
         <article className="investor-access-card">
           <h2>Request access</h2>
-          <p>Tell us which materials you need and include the Google account email address you want us to approve.</p>
+          <p>Include the materials you need and the Google email address you want to use.</p>
           <a className="resource-text-link" href={sitePath("/contact/#documents")}>Request Investor Access</a>
         </article>
       </section>
