@@ -285,7 +285,6 @@ li + li { margin-top: .4rem; }
 .resource-card h3 a { text-decoration: none; }
 .resource-card h3 a:hover { text-decoration: underline; }
 .resource-card p, .resource-detail-cards p, .resource-process p { color: var(--muted); margin: .6rem 0 1rem; }
-.resource-caption { color: var(--muted); font-size: .825rem; margin-top: .9rem; }
 .resource-text-link { display: inline-block; font-weight: 700; color: var(--emerald); }
 .resource-text-link:hover { color: var(--ink); }
 .resource-investors { background: #082f25; color: var(--white); }
@@ -404,8 +403,6 @@ li + li { margin-top: .4rem; }
 .market-review ol { display: grid; gap: .85rem; margin: 0; padding-left: 1.5rem; }
 
 .header-inner > a { flex: 0 0 auto; }
-.field-photo-credit { padding: .58rem .8rem; font-size: .75rem; line-height: 1.45; color: var(--muted); }
-.resource-page-header .field-photo-credit { color: #e4eee8; padding-inline: 0; }
 .resource-hero-art { object-position: center 42%; }
 .leadership-profile { margin-top: 1.4rem; padding: 1.2rem 1.4rem; background: var(--resource-paper); border-left: 3px solid var(--gold); }
 .leadership-profile .person { margin: 0; }
@@ -419,10 +416,6 @@ li + li { margin-top: .4rem; }
   .cadastre-grid { grid-template-columns: 1fr; }
 }
 
-.resource-hero-caption { color: #e4eee8; }
-@media (max-width: 760px) {
-  .resource-hero-caption { color: var(--muted); }
-}
 
 .investment-navigation { position: relative; }
 .investment-toggle {
