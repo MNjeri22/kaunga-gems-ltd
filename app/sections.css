@@ -1,0 +1,299 @@
+.commercial-page {
+  --section-forest: #092d24;
+  --section-ivory: #faf8f3;
+  --section-line: #dbd7cc;
+  --section-gold: #b89247;
+  --section-muted: #4e5750;
+  background: var(--section-ivory);
+  color: var(--section-forest);
+}
+
+.commercial-heading {
+  background: var(--section-forest);
+  color: var(--section-ivory);
+}
+
+.commercial-heading-inner {
+  display: grid;
+  align-items: stretch;
+}
+
+.commercial-heading[data-photo="true"] .commercial-heading-inner {
+  grid-template-columns: 1fr 1fr;
+}
+
+.commercial-heading-copy {
+  align-self: center;
+  padding-block: clamp(2.35rem, 5vw, 4.6rem);
+  padding-right: clamp(1rem, 4vw, 3.25rem);
+}
+
+.commercial-heading h1 {
+  max-width: 18ch;
+  font-size: clamp(2.5rem, 5.1vw, 4.65rem);
+  text-wrap: pretty;
+}
+
+.commercial-heading h1::before {
+  display: block;
+  width: 2.4rem;
+  height: 2px;
+  margin-bottom: 1rem;
+  background: var(--section-gold);
+  content: "";
+}
+
+.commercial-heading p {
+  margin-top: .9rem;
+  max-width: 43ch;
+  color: #e1e5dd;
+}
+
+.commercial-heading-photo {
+  position: relative;
+  min-height: clamp(12rem, 24vw, 20rem);
+  overflow: hidden;
+}
+
+.commercial-heading-photo img {
+  object-fit: cover;
+}
+
+.commercial-body {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+  padding-block: clamp(2.4rem, 5vw, 4.5rem);
+}
+
+.commercial-section-title {
+  margin-bottom: clamp(1rem, 2.4vw, 1.5rem);
+  font-size: clamp(1.95rem, 3vw, 2.8rem);
+}
+
+.commercial-action-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+
+.commercial-action-grid[data-three="true"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.commercial-action-grid[data-investor="true"] .commercial-action:first-child {
+  grid-column: 1 / -1;
+  border-top: 2px solid var(--section-gold);
+  background: var(--section-forest);
+  color: var(--section-ivory);
+}
+
+.commercial-action-grid[data-investor="true"] .commercial-action:first-child p {
+  color: #e1e5dd;
+}
+
+.commercial-action-grid[data-investor="true"] .commercial-action:first-child .commercial-link {
+  color: #ead29d;
+}
+
+.commercial-action {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1.05rem, 2.6vw, 1.9rem);
+  border: 1px solid var(--section-line);
+  background: #fffdfa;
+}
+
+.commercial-action h3,
+.commercial-steps h3 {
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+}
+
+.commercial-action p,
+.commercial-steps p {
+  margin: .55rem 0 .85rem;
+  color: var(--section-muted);
+  font-size: .92rem;
+}
+
+.commercial-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .45rem;
+  margin-top: auto;
+  font-size: .85rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--section-gold);
+}
+
+.commercial-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.commercial-note {
+  margin-top: 1rem;
+  color: var(--section-muted);
+  font-size: .85rem;
+}
+
+.commercial-steps,
+.commercial-map-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-block: 1px solid var(--section-line);
+}
+
+.commercial-steps {
+  counter-reset: purchase-step;
+}
+
+.commercial-steps li,
+.commercial-map-grid li {
+  min-width: 0;
+  padding: 1.15rem 1.2rem 1.15rem 0;
+}
+
+.commercial-steps li + li,
+.commercial-map-grid li + li {
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--section-line);
+}
+
+.commercial-steps li::before {
+  display: block;
+  margin-bottom: .4rem;
+  color: #7b5c23;
+  font: 700 .8rem/1.4 Inter, Arial, sans-serif;
+  counter-increment: purchase-step;
+  content: counter(purchase-step, decimal-leading-zero);
+}
+
+.commercial-steps p {
+  margin-bottom: 0;
+}
+
+.commercial-map-grid a {
+  display: grid;
+  gap: .25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.commercial-map-grid a:hover strong {
+  text-decoration: underline;
+}
+
+.commercial-map-grid strong {
+  font-family: Playfair, Georgia, serif;
+  font-size: clamp(1.18rem, 2vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.commercial-map-grid strong span {
+  color: #7b5c23;
+  font-family: Inter, Arial, sans-serif;
+  font-size: .85rem;
+}
+
+.commercial-map-grid a > span {
+  color: var(--section-muted);
+  font-size: .82rem;
+}
+
+.commercial-map-authority {
+  font-weight: 700;
+}
+
+.commercial-page .commercial-media {
+  margin-top: 0;
+}
+
+.commercial-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(15rem, 1fr);
+  align-items: start;
+  gap: clamp(1.2rem, 4vw, 3.25rem);
+}
+
+.commercial-contact-details {
+  padding: clamp(1.15rem, 2.7vw, 1.8rem);
+  border-top: 2px solid var(--section-gold);
+  background: #fffdfa;
+  overflow-wrap: anywhere;
+}
+
+.commercial-contact-details h2,
+.commercial-contact-details h3 {
+  margin-bottom: .6rem;
+  font-size: clamp(1.35rem, 2.7vw, 1.85rem);
+}
+
+.commercial-contact-details ul {
+  padding: 0;
+  list-style: none;
+}
+
+.commercial-phone-list {
+  margin-block: .5rem 1.35rem;
+}
+
+.commercial-location-list {
+  display: grid;
+  gap: .6rem;
+  margin-bottom: 0;
+}
+
+.commercial-location-list span {
+  display: block;
+  color: var(--section-muted);
+  font-size: .85rem;
+}
+
+@media (max-width: 760px) {
+  .commercial-action-grid[data-three="true"],
+  .commercial-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .commercial-heading[data-photo="true"] .commercial-heading-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .commercial-heading-copy {
+    padding-right: 0;
+  }
+
+  .commercial-heading-photo {
+    aspect-ratio: 2 / 1;
+    min-height: 0;
+    margin-bottom: 1.3rem;
+  }
+
+  .commercial-action-grid,
+  .commercial-steps,
+  .commercial-map-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .commercial-steps li,
+  .commercial-steps li + li,
+  .commercial-map-grid li,
+  .commercial-map-grid li + li {
+    padding-inline: 0;
+    border-left: 0;
+  }
+
+  .commercial-steps li + li,
+  .commercial-map-grid li + li {
+    border-top: 1px solid var(--section-line);
+  }
+}

@@ -1,36 +1,40 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import EnquiryForm from "./enquiry-form";
 import publishedCatalogue from "./marketplace-catalogue.json";
+import { sitePath } from "./site-path";
+import "./marketplace.css";
 
 const supplierUploadForm = "https://docs.google.com/forms/d/e/1FAIpQLSevMxSEg1ynNdZx2TWoLc8eCpMex0iVMO6Nq5iYjsxllpCuNA/viewform";
 
 const tradeOptions = [
   {
     id: "gold-buy",
-    title: "Buy gold",
-    action: "Request a Gold Quote",
-    details: "Specify the gold form, target purity, quantity and unit, destination, and delivery date.",
+    action: "Request a gold quote",
+    details: "Include target purity, quantity, destination and timing.",
   },
   {
     id: "gold-supply",
-    title: "Supply gold",
-    action: "Register as a Gold Supplier",
-    details: "Describe your available form, purity, quantity and unit, country of origin, and which assay, provenance or trade documents you can provide.",
+    action: "Supply gold",
+    details: "Include form, purity, quantity, origin and available assay or provenance records.",
   },
   {
     id: "gem-buy",
-    title: "Buy gemstones",
-    action: "Request a Gemstone Quote",
-    details: "Specify the stone, rough or polished form, carat range, colour or treatment preferences, quantity, destination, and delivery date.",
+    action: "Request a gemstone quote",
+    details: "Include stone type, form, weight, treatment preferences, quantity and destination.",
   },
   {
     id: "gem-sell",
-    title: "Supply gemstones",
-    action: "Register as a Gemstone Supplier",
-    details: "Describe the stone, rough or polished form, weight, quantity, origin, treatment disclosure, and any available laboratory reports.",
+    action: "Supply gemstones",
+    details: "Include stone type, form, weight, quantity, origin, treatment and any lab reports.",
   },
+] as const;
+
+const tradeCategories = [
+  { title: "Gold", image: "/editorial-gold.webp", alt: "A mineral sample held over a tray at a mining site", options: tradeOptions.slice(0, 2) },
+  { title: "Gemstones", image: "/specimen-tsavorite.webp", alt: "Rough green tsavorite crystals in natural host rock", options: tradeOptions.slice(2) },
 ] as const;
 
 type Listing = {
@@ -76,14 +80,22 @@ export default function Marketplace() {
     <div className="marketplace">
       <section aria-labelledby="trade-heading">
         <h2 id="trade-heading">Buy or supply</h2>
-        <div className="resource-detail-cards market-pathways">
-          {tradeOptions.map((option) => (
-            <article key={option.id}>
-              <h3>{option.title}</h3>
-              <p>{option.details}</p>
-              <a className="resource-text-link" href={"#" + option.id}
-                aria-current={selected?.id === option.id ? "true" : undefined}
-                onClick={() => setSelected(option)}>{option.action}</a>
+        <div className="market-materials">
+          {tradeCategories.map(({ title, image, alt, options }) => (
+            <article className="market-material" key={title}>
+              <Image src={sitePath(image)} alt={alt} width={640} height={400} sizes="(max-width: 640px) 100vw, 50vw" />
+              <div className="market-material-body">
+                <h3>{title}</h3>
+                <div className="market-material-actions">
+                  {options.map((option) => (
+                    <a key={option.id} href={"#" + option.id}
+                      aria-current={selected?.id === option.id ? "true" : undefined}
+                      onClick={() => setSelected(option)}>
+                      {option.action}<span aria-hidden="true">→</span>
+                    </a>
+                  ))}
+                </div>
+              </div>
             </article>
           ))}
         </div>
@@ -95,24 +107,15 @@ export default function Marketplace() {
       {selected && (
         <section className="market-intake" aria-labelledby="trade-form-title">
           <h2 id="trade-form-title">{selected.action}</h2>
-          <p>In “Tell us what you need”, include your registered business name, country of registration and business registration number, if applicable. {selected.details}</p>
-          <p>List the supporting documents you can provide. If Kaunga requests copies, we will give you an enquiry reference and access to the private upload form below.</p>
+          <p>{selected.details} Add your business details and list any supporting records available.</p>
           <EnquiryForm enquiryType={selected.id} />
         </section>
       )}
 
-      <section className="market-review" aria-labelledby="supplier-upload-title">
-        <h2 id="supplier-upload-title">Upload requested supplier documents</h2>
-        <p>If Kaunga has invited you to upload documents for a gold or gemstone supply enquiry, use the invited Google account. Have your Kaunga enquiry reference and the business email from your original enquiry ready.</p>
-        <a className="resource-button" href={supplierUploadForm} target="_blank" rel="noopener noreferrer">
-          Open Private Supplier Upload
-        </a>
-      </section>
-
       <section className="market-listings" aria-labelledby="market-listings-title">
         <h2 id="market-listings-title">Approved listings</h2>
         {publishedListings.length === 0 ? (
-          <p>No listings have been published yet. You can still request a quote or submit stock for review.</p>
+          <p>No listings are currently published.</p>
         ) : (
           <>
             <label className="market-filter">
@@ -124,7 +127,7 @@ export default function Marketplace() {
               </select>
             </label>
             {listings.length === 0 && <p>No approved listings for this material.</p>}
-            <div className="resource-detail-cards market-pathways">
+            <div className="market-listing-grid">
               {listings.map((listing) => (
                 <article key={listing.id}>
                   <h3>{listing.name}</h3>
@@ -147,15 +150,15 @@ export default function Marketplace() {
         )}
       </section>
 
-      <section className="market-review" aria-labelledby="market-review-title">
-        <h2 id="market-review-title">How Kaunga reviews enquiries</h2>
-        <ol>
-          <li><strong>Submit your enquiry.</strong> Share your company details and buying or supply requirements.</li>
-          <li><strong>Confirm business and trade documents.</strong> Our team follows up with the business and requests supporting evidence where applicable.</li>
-          <li><strong>Discuss next steps.</strong> Kaunga reviews matching supply, any listing for publication, and the documents needed for a proposed transaction.</li>
-        </ol>
+      <section className="market-document-access" aria-labelledby="supplier-upload-title">
+        <div>
+          <h2 id="supplier-upload-title">Supplier documents</h2>
+          <p>Use your invited Google account and have your Kaunga reference and original enquiry email ready.</p>
+        </div>
+        <a className="resource-button" href={supplierUploadForm} target="_blank" rel="noopener noreferrer">
+          Open private upload
+        </a>
       </section>
-
     </div>
   );
 }
