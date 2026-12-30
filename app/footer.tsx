@@ -16,6 +16,10 @@ export default function Footer() {
     <footer id="contact" className="site-footer">
       <div className="shell">
         <div className="footer-grid">
+          <a className="footer-logo" href={sitePath("/")} aria-label={companyName + " home"}>
+            <Image src={sitePath("/kaunga-wordmark.webp")} alt={companyName} width={142} height={100} />
+          </a>
+
           <nav aria-labelledby="footer-links">
             <h2 id="footer-links">Explore</h2>
             <ul className="footer-list">
@@ -49,12 +53,7 @@ export default function Footer() {
           </section>
         </div>
 
-        <div className="footer-brand">
-          <a href={sitePath("/")} aria-label={companyName + " home"}>
-            <Image src={sitePath("/kaunga-wordmark.webp")} alt={companyName} width={142} height={100} />
-          </a>
-          <p>© {new Date().getFullYear()} {companyName}</p>
-        </div>
+        <p className="footer-copyright">© {new Date().getFullYear()} {companyName}</p>
       </div>
     </footer>
   );
