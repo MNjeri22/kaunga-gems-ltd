@@ -19,7 +19,9 @@ export default function HomeGemstones() {
         <Image src={sitePath(current.image)} alt={current.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
       </div>
       <div className="home-gemstone-copy">
-        <h2 id="gemstone-gallery-title">Gemstone gallery</h2>
+        <p className="home-company">Gemstone Trading</p>
+        <h2 id="gemstone-gallery-title">Featured gemstones</h2>
+        <p>Explore rough stones and tell us what you’re looking to source.</p>
         <div className="home-gemstone-options" role="group" aria-label="Choose a gemstone image">
           {gemstones.map((stone) => (
             <button key={stone.name} type="button" aria-pressed={stone === current}

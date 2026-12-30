@@ -1,0 +1,17 @@
+{
+  "categories": {
+    "gold-investment": "Gold investment or financing proposal",
+    "gold-buy": "Gold purchase enquiry",
+    "gold-supply": "Gold supply enquiry",
+    "gem-buy": "Gemstone sourcing / quotation request",
+    "gem-sell": "Gemstone seller enquiry",
+    "partnership": "Strategic partnership or joint venture",
+    "documents": "Request investor materials",
+    "general": "General business enquiry"
+  },
+  "statuses": ["Received", "Under Review", "Verification Pending", "Qualified", "Negotiation", "Completed", "Declined"],
+  "listingStatuses": ["Draft", "Approved", "Published", "Archived"],
+  "availability": ["Available", "Under enquiry", "Sold"],
+  "listingFields": ["name", "category", "origin", "form", "colour", "weight", "carat", "quantity", "dimensions", "cut", "clarity", "treatment", "certification", "specification", "availability"],
+  "enquiryDetailFields": ["role", "requirements", "quantity", "destination", "origin", "capacity", "market", "structure", "reference", "organisationRegistration"]
+}

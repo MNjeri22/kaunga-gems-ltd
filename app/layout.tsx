@@ -4,21 +4,19 @@ import Image from "next/image";
 import { companyName } from "./company";
 import Footer from "./footer";
 import Navigation from "./navigation";
+import { organizationData, pageMetadata } from "./seo";
 import "./styles.css";
+import "./platform.css";
 
-const title = companyName + " | Precious Resources. Global Opportunities.";
 const description = "Explore gold opportunities, global gemstone sourcing and strategic partnerships with Kaunga & Son Gems Limited in Kenya.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, type: "website", locale: "en_KE" },
-};
+export const metadata: Metadata = pageMetadata("/", "Precious Resources. Global Opportunities.", description);
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
       <body>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationData).replace(/</g, "\\u003c") }} />
         <a className="skip" href="#main">Skip to content</a>
         <header className="site-header">
           <div className="shell header-inner">

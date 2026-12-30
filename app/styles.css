@@ -19,13 +19,13 @@
 }
 
 :root {
-  --emerald: #185543;
-  --deep: #092d24;
-  --ink: #18231e;
-  --gold: #b89247;
+  --emerald: #006B50;
+  --deep: #003B2B;
+  --ink: #080A09;
+  --gold: #C6A13A;
   --champagne: #dec385;
   --white: #fff;
-  --paper: #faf8f3;
+  --paper: #F8F5ED;
   --sage: #edf2eb;
   --muted: #526159;
   --resource-paper: #f4f1e8;
@@ -44,7 +44,7 @@ h3 { font-size: clamp(1.65rem, 2.5vw, 2.45rem); }
 h4 { font-size: 1.48rem; }
 p + p { margin-top: .55rem; }
 a { color: inherit; text-underline-offset: .23em; }
-a:focus-visible, button:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }
 img { display: block; max-width: 100%; }
 button { font: inherit; }
 .shell { width: min(var(--size), calc(100% - 7rem)); margin-inline: auto; }

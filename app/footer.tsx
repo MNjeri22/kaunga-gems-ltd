@@ -9,6 +9,7 @@ const quickLinks = [
   ["Investor Centre", "/investor-centre/"],
   ["Marketplace", "/suppliers-buyers/"],
   ["Investor Portal", "/investor-portal/"],
+  ["Market Intelligence", "/market-intelligence/"],
 ] as const;
 
 export default function Footer() {
@@ -53,7 +54,10 @@ export default function Footer() {
           </section>
         </div>
 
-        <p className="footer-copyright">© {new Date().getFullYear()} {companyName}</p>
+        <div className="footer-copyright footer-end">
+          <span>© {new Date().getFullYear()} {companyName}</span>
+          <div><a href={sitePath("/privacy/")}>Privacy</a><a href={sitePath("/terms/")}>Terms</a></div>
+        </div>
       </div>
     </footer>
   );

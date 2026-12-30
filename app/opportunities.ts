@@ -20,5 +20,6 @@ export const investmentLinks = [
   { label: "Investment overview", href: "/investment-opportunities/", summary: "Explore prospecting, mine development and equipment proposals." },
   { label: "Marketplace", href: "/suppliers-buyers/", summary: "Browse public listings and submit a buyer or supplier enquiry." },
   { label: "Partnerships", href: "/partnerships/", summary: "Discuss joint ventures, sourcing and site services." },
-  { label: "Investor Centre", href: "/investor-centre/", summary: "Find investor materials and request access to the private portal." },
+  { label: "Investor Centre", href: "/investor-centre/", summary: "Find company materials and request access to the private portal." },
+  { label: "Market Intelligence", href: "/market-intelligence/", summary: "Find gold benchmarks and gemstone trade guides." },
 ] as const;

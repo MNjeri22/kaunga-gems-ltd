@@ -1,0 +1,28 @@
+:root { color-scheme: light; }
+.footer-end { display: flex; gap: .65rem 1.5rem; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+.footer-end > div { display: flex; gap: 1rem; }
+.platform-stack { display: grid; gap: 1.5rem; }
+.platform-heading { margin-bottom: 1.3rem; }
+.platform-heading p, .platform-panel p { color: var(--muted); max-width: 68ch; }
+.platform-heading p, .platform-panel :is(h2,h3) + p { margin-top: .55rem; }
+.platform-panel { min-width: 0; border: 1px solid var(--resource-border); padding: clamp(1rem, 3vw, 2rem); background: #fff; }
+.platform-panel h3 { font-size: clamp(1.35rem, 2.25vw, 1.95rem); }
+.platform-panel .resource-actions { margin-top: .85rem; }
+.platform-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.platform-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-block: .9rem; }
+.platform-controls button { padding: .4rem .75rem; min-height: 44px; border: 1px solid #a59e90; background: #fff; color: var(--deep); cursor: pointer; }
+.platform-controls button[aria-pressed=true] { background: var(--deep); color: #fff; border-color: var(--deep); }
+.platform-panel [role=status] { margin-top: .6rem; }
+.platform-check { display: flex !important; align-items: flex-start; }
+.platform-check input { width: auto !important; margin-top: .3rem; }
+.platform-panel :is(summary,a) { touch-action: manipulation; }
+.platform-panel summary { cursor: pointer; color: var(--emerald); font-weight: 700; padding-block: .45rem; }
+.catalogue-images { display: flex; gap: .55rem; flex-wrap: wrap; margin-top: .8rem; }
+.catalogue-images img { width: min(100%, 240px); height: auto; aspect-ratio: 4/3; object-fit: cover; }
+.catalogue-facts { display: grid; grid-template-columns: minmax(5rem, auto) 1fr; gap: .25rem .85rem; }
+.catalogue-facts dt { font-weight: 700; }
+.catalogue-facts dd { margin: 0; overflow-wrap: anywhere; }
+.enquiry-loading iframe { margin: 0; width: 100%; }
+.platform-hide { position: absolute; left: -10000px; }
+@media (max-width: 650px) { .platform-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
