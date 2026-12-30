@@ -5,7 +5,7 @@ import IntroVideos from "../about/intro-videos";
 import Slideshow from "../about/slideshow";
 import { companyName, email, locations, phoneNumbers } from "../company";
 import Cadastre from "../cadastre";
-import { fieldPhotos, FieldPhotoCaption, type FieldPhoto } from "../field-photos";
+import { fieldPhotos, type FieldPhoto } from "../field-photos";
 import EnquiryForm from "../enquiry-form";
 import Marketplace from "../marketplace";
 import { sitePath } from "../site-path";
@@ -112,7 +112,6 @@ export default async function OpportunityPage({ params }: Props) {
           {detail.photo && (
             <figure>
               <Image src={sitePath(detail.photo.src)} alt={detail.photo.alt} width={650} height={375} priority sizes="(max-width: 760px) 100vw, 45vw" />
-              <FieldPhotoCaption photo={detail.photo} />
             </figure>
           )}
         </div>
