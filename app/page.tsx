@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { fieldPhotos, FieldPhotoCaption } from "./field-photos";
+import { fieldPhotos } from "./field-photos";
 import { pathways } from "./opportunities";
 import { sitePath } from "./site-path";
 
@@ -18,7 +18,6 @@ export default function Home() {
             <a className="resource-button" href="#opportunities">Explore Opportunities</a>
             <a className="resource-button resource-button-outline" href={sitePath("/partnerships/")}>Become a Partner</a>
           </div>
-          <p className="resource-caption resource-hero-caption">Illustrative scene</p>
         </div>
       </section>
 
@@ -32,7 +31,6 @@ export default function Home() {
             <article className="resource-card" id={href.slice(1, -1)} key={href}>
               <figure>
                 <Image src={sitePath(photo.src)} alt={photo.alt} width={540} height={320} sizes="(max-width: 760px) 100vw, 33vw" />
-                <FieldPhotoCaption photo={photo} />
               </figure>
               <div>
                 <h3><a href={sitePath(href)}>{label}</a></h3>
