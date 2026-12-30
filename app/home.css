@@ -36,7 +36,7 @@
 }
 
 .home-hero h1 span { display: block; color: var(--home-gold); }
-.home-hero-copy > p:not(.home-company) { max-width: 34ch; color: #d4dfd8; }
+.home-hero-copy > p:not(.home-company) { max-width: 47ch; color: #d4dfd8; }
 
 .home-hero-image {
   position: relative;
@@ -191,4 +191,11 @@
 @media (max-width: 760px) {
   .home-gemstones { grid-template-columns: 1fr; }
   .home-gemstone-view { min-height: 0; aspect-ratio: 1.5; }
+}
+
+.home-investors { background: var(--home-forest); }
+.home-investors .resource-two-columns { grid-template-columns: 1.35fr 1fr; align-items: center; }
+.home-investors + .home-work { border-top: 0; padding-top: clamp(2rem, 4vw, 3.2rem); }
+@media (max-width: 760px) {
+  .home-investors .resource-two-columns { grid-template-columns: 1fr; }
 }
