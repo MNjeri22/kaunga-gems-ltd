@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: kaunga-gems-admin
+    runtime: node
+    # Provision a production plan in the provider account when approved.
+    plan: free
+    buildCommand: npm ci && npm run build
+    startCommand: node app/platform-server.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: NEXT_PUBLIC_KAUNGA_PLATFORM
+        value: "true"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_AUTH_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: KAUNGA_GITHUB_ACTIONS_TOKEN
+        sync: false

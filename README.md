@@ -54,3 +54,11 @@ Set the same public variables in the build and runtime environment. For developm
 5. Verify that anonymous accounts and inactive users cannot read administration data, that administrator access requires TOTP, and that unapproved investors cannot download restricted documents. Grant and revoke access, and verify immediate enforcement on subsequent requests.
 6. Create a draft listing, approve it, publish it and verify public display. Unpublish and verify removal. Check that concurrent edits reject stale versions.
 7. Verify HTTPS headers, scoped sessions, backup restoration and the upload scanning procedure before cutover.
+
+## Enable GitHub Pages publishing and the on-page form
+
+The admin server dispatches the existing Pages workflow with only the approved public fields. Give the server a dedicated fine-grained GitHub credential limited to this repository and **Actions: Read and write**, via the hosting secret `KAUNGA_GITHUB_ACTIONS_TOKEN`. It needs no direct Contents permission. Keep admin access behind TOTP. Approve a draft, change it to Published, then use **Check publication** until GitHub Pages reports success. Unpublishing uses the same workflow. Do not edit a pending listing or publish the same record from two trackers.
+
+The public site continues to show its Google Form until an administrator sets the GitHub Actions variable `KAUNGA_ENQUIRY_ORIGIN` to the approved admin HTTPS origin and deploys Pages. This embeds the hosted form in the website and writes new enquiries to the Kaunga database. Existing tracker enquiry and attachment history remains in Google. The form never reads that history from the repo.
+
+The included Render Blueprint is a starting point for provisioning and testing. The database schema must be applied to a Kaunga-owned Supabase project. Disable self-signup and create the initial approved administrator before enabling public intake. Enter the provider keys in the host's secret fields only. Confirm live submission and private admin access before changing the site variable. Choose a hosting plan appropriate for production after staging tests.
