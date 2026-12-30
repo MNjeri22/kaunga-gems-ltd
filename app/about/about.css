@@ -95,7 +95,6 @@
   border-block: 1px solid #dce4da;
 }
 
-.company-leadership-grid,
 .company-contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.1fr;
@@ -103,6 +102,14 @@
   gap: clamp(1.4rem, 6vw, 6rem);
   padding-block: clamp(2rem, 5vw, 4.5rem);
 }
+
+.company-leadership-grid {
+  display: grid;
+  gap: 1.35rem;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+}
+
+.company-leadership-grid .company-director { max-width: 46rem; }
 
 .company-profile h2 {
   font-size: clamp(1.95rem, 3.6vw, 3.4rem);
@@ -131,29 +138,6 @@
   color: var(--about-forest);
   font-size: .82rem;
   font-weight: 700;
-}
-
-.company-locations {
-  display: grid;
-  gap: .2rem;
-  max-width: 24rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.company-locations li {
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: .15rem .8rem;
-  padding-block: .45rem;
-  border-bottom: 1px solid #cbd8cc;
-  font-size: .88rem;
-}
-
-.company-locations span {
-  color: var(--about-muted);
 }
 
 .company-section {
@@ -390,7 +374,6 @@
 
 @media (max-width: 760px) {
   .company-intro,
-  .company-leadership-grid,
   .company-contact-grid,
   .company-section-heading,
   .company-values,

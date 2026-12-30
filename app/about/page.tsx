@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { companyName, contact, locations, managingDirector } from "../company";
+import { companyName, contact, managingDirector } from "../company";
 import { fieldPhotos } from "../field-photos";
 import { sitePath } from "../site-path";
 import IntroVideos from "./intro-videos";
@@ -39,12 +39,7 @@ export default function About() {
 
       <section className="company-leadership" id="leadership-team" aria-labelledby="leadership-heading">
         <div className="shell company-leadership-grid">
-          <div>
-            <h2 id="leadership-heading">Leadership and Team</h2>
-            <ul className="company-locations" aria-label="Offices in Kenya">
-              {locations.map(({ town, county }) => <li key={town}><strong>{town}</strong><span>{county}, Kenya</span></li>)}
-            </ul>
-          </div>
+          <h2 id="leadership-heading">Leadership and Team</h2>
           <article className="company-director">
             <h3>{managingDirector}</h3>
             <p className="company-role">Managing Director</p>
