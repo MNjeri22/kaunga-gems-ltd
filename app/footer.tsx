@@ -3,13 +3,12 @@ import { companyName, email, locations, phoneNumbers } from "./company";
 import { sitePath } from "./site-path";
 
 const quickLinks = [
-  ["Home", "/"],
   ["About Us", "/about/"],
   ["Gemstones", "/gemstones/"],
   ["Gold", "/gold/"],
   ["Investor Centre", "/investor-centre/"],
+  ["Marketplace", "/suppliers-buyers/"],
   ["Investor Portal", "/investor-portal/"],
-  ["Media Centre", "/media/"],
 ] as const;
 
 export default function Footer() {
@@ -18,7 +17,7 @@ export default function Footer() {
       <div className="shell">
         <div className="footer-grid">
           <nav aria-labelledby="footer-links">
-            <h2 id="footer-links">Quick Links</h2>
+            <h2 id="footer-links">Explore</h2>
             <ul className="footer-list">
               {quickLinks.map(([label, href]) => (
                 <li key={href}><a href={sitePath(href)}>{label}</a></li>
@@ -27,7 +26,7 @@ export default function Footer() {
           </nav>
 
           <section aria-labelledby="footer-contact">
-            <h2 id="footer-contact">Get in Touch</h2>
+            <h2 id="footer-contact">Contact</h2>
             <address>
               <ul className="footer-list">
                 <li><a href={"mailto:" + email}>{email}</a></li>
@@ -39,7 +38,7 @@ export default function Footer() {
           </section>
 
           <section aria-labelledby="footer-locations">
-            <h2 id="footer-locations">Our Locations</h2>
+            <h2 id="footer-locations">Locations</h2>
             <address>
               <ul className="footer-list footer-locations">
                 {locations.map(({ town, county }) => (

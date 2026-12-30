@@ -1,5 +1,6 @@
 import { sitePath } from "../site-path";
 import { fieldPhotos } from "../field-photos";
+import "./about.css";
 
 const videos = [
   {
@@ -28,22 +29,25 @@ const videos = [
 
 export default function IntroVideos() {
   return (
-    <div className="about-videos">
-      {videos.map((video) => (
-        <article key={video.source}>
-          <h3>{video.title}</h3>
-          <figure>
+    <section className="company-videos" aria-labelledby="company-videos-heading">
+      <h3 id="company-videos-heading">Introduction videos</h3>
+      <div className="company-video-list">
+        {videos.map((video) => (
+          <article className="company-video" key={video.source}>
             <video controls playsInline preload="none" poster={sitePath(video.poster.src)} aria-label={video.title}>
               <source src={sitePath(video.source)} type="video/mp4" />
               <a href={sitePath(video.source)}>Download the video</a>
             </video>
-          </figure>
-          <details>
-            <summary>Read video transcript</summary>
-            {video.transcript.map((line) => <p key={line}>{line}</p>)}
-          </details>
-        </article>
-      ))}
-    </div>
+            <div className="company-video-copy">
+              <h4>{video.title}</h4>
+              <details>
+                <summary>Read video transcript</summary>
+                {video.transcript.map((line) => <p key={line}>{line}</p>)}
+              </details>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
