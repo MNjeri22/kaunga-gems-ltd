@@ -54,7 +54,7 @@ const pages: Record<string, Page> = {
     cards: [
       { title: "Trade finance", text: "Outline the sourcing activity, capital range and financing structure.", href: "/investment-opportunities/#gold-investment", action: "Submit a finance proposal" },
       { title: "Prospecting and mine development", text: "Include the site, licence, exploration stage, work plan and budget.", href: "/investment-opportunities/#gold-investment", action: "Introduce a project" },
-      { title: "Equipment investment", text: "Propose excavators, crushers or pumps. Include costs, maintenance and operating responsibilities.", href: "/investment-opportunities/#gold-investment", action: "Discuss equipment investment" },
+      { title: "Equipment investment", text: "Explore equipment for prospecting, mine development, and mineral processing.", href: "/investment-opportunities/#mining-equipment", action: "Explore equipment" },
       { title: "Strategic collaboration", text: "Explore a joint venture, market access, technical support or long-term sourcing.", href: "/partnerships/", action: "Explore partnerships" },
     ],
     note: "We review proposals individually. Investment discussions are subject to due diligence and carry risk.",
@@ -87,6 +87,7 @@ const pages: Record<string, Page> = {
       { title: "Company profile", text: "An overview of our business, leadership and locations.", href: "/kaunga-company-profile.pdf", action: "Download profile (PDF)" },
       { title: "Presentations and summaries", text: "Request the materials you need for an opportunity under review.", href: "/contact/#documents", action: "Request investor materials" },
       { title: "Project proposals", text: "Discuss a potential investment or project collaboration.", href: "/investment-opportunities/#gold-investment", action: "Submit an investment proposal" },
+      { title: "Mining equipment", text: "Explore crushers, water pumps, drilling rigs, and smelting equipment for project proposals.", href: "/investment-opportunities/#mining-equipment", action: "View equipment gallery" },
       { title: "Due diligence", text: "Ask about registration, licences, provenance or export records.", href: "/contact/#documents", action: "Discuss documentation" },
     ],
   },
@@ -95,6 +96,13 @@ const pages: Record<string, Page> = {
     lead: "Send an enquiry or contact our team directly.",
   },
 };
+
+const miningEquipment = [
+  { title: "Rock crushers", image: "/equipment-jaw-crusher.webp", alt: "Illustration of a mobile jaw crusher with a feed hopper and conveyor", description: "Prepare ore for processing. Include your expected feed size and throughput in the proposal." },
+  { title: "Water pumps", image: "/equipment-water-pump.webp", alt: "Illustration of a portable dewatering pump beside a mine sump", description: "Support mine dewatering and site water management. Include the pumping distance and site conditions." },
+  { title: "Exploration drilling rigs", image: "/equipment-drill-rig.webp", alt: "Illustration of a tracked exploration drill rig at a field site", description: "Support prospecting and sampling programmes. Share the project stage, location, and drilling scope." },
+  { title: "Smelting equipment", image: "/equipment-smelting-furnace.webp", alt: "Illustration of an induction furnace and extraction hood in a metallurgical workshop", description: "Discuss processing equipment for an appropriate facility. Include capacity, power, and site requirements." },
+];
 
 const purchaseSteps = [
   { title: "Send your requirement", text: "Share form, purity, quantity, destination and timing." },
@@ -141,6 +149,9 @@ export default async function OpportunityPage({ params }: Props) {
               <a href="#gem-buy">Request a quote <span aria-hidden="true">↓</span></a>
               <a href="#gem-sell">Sell gemstones <span aria-hidden="true">↓</span></a>
             </div>}
+            {section === "investment-opportunities" && <div className="commercial-quick-links">
+              <a href="#mining-equipment">Mining equipment <span aria-hidden="true">↓</span></a>
+            </div>}
           </div>
           {detail.photo && (
             <div className="commercial-heading-photo">
@@ -186,6 +197,28 @@ export default async function OpportunityPage({ params }: Props) {
               ))}
             </ol>
             <p className="commercial-note">Terms are agreed per transaction after review.</p>
+          </section>
+        )}
+        {section === "investment-opportunities" && (
+          <section id="mining-equipment" aria-labelledby="mining-equipment-heading">
+            <div className="resource-section-heading">
+              <div>
+                <h2 id="mining-equipment-heading">Mining and processing equipment</h2>
+                <p className="intro">Explore equipment for investment or project proposals, from exploration and excavation to processing.</p>
+              </div>
+              <a className="resource-text-link" href="#gold-investment">Discuss equipment investment <span aria-hidden="true">→</span></a>
+            </div>
+            <div className="platform-grid">
+              {miningEquipment.map(({ title, image, alt, description }) => (
+                <article className="resource-card" key={image}>
+                  <Image src={sitePath(image)} alt={alt} width={1200} height={800} sizes="(max-width: 650px) 100vw, 50vw" />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </section>
         )}
         {(section === "gold" || section === "investment-opportunities") && <Cadastre />}
