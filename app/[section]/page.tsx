@@ -21,6 +21,7 @@ const pages: Record<string, Page> = {
   "market-intelligence": { title: "Market Intelligence", lead: "Gold benchmarks, gemstone education and resources for commercial due diligence." },
   privacy: { title: "Website Privacy", lead: "How we use information you share when contacting Kaunga & Son Gems Ltd." },
   terms: { title: "Website Terms", lead: "How to use the information and enquiry services on this website." },
+  enquiry: { title: "Send an enquiry", lead: "Share your contact details and commercial requirements." },
   admin: { title: "Administration", lead: "Manage commercial enquiries, listings and document access." },
   gold: {
     title: "Gold Opportunities",
@@ -102,7 +103,7 @@ const purchaseSteps = [
 ];
 
 export function generateStaticParams() {
-  return Object.keys(pages).filter((section) => section !== "admin" || process.env.NEXT_PUBLIC_KAUNGA_PLATFORM === "true").map((section) => ({ section }));
+  return Object.keys(pages).filter((section) => !["admin", "enquiry"].includes(section) || process.env.NEXT_PUBLIC_KAUNGA_PLATFORM === "true").map((section) => ({ section }));
 }
 
 type Props = { params: Promise<{ section: string }> };
@@ -111,13 +112,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section } = await params;
   if (!Object.hasOwn(pages, section)) return {};
   const page = pages[section];
-  return { ...pageMetadata("/" + section + "/", page.title, page.lead), ...(section === "admin" ? { robots: { index: false, follow: false } } : {}) };
+  return { ...pageMetadata("/" + section + "/", page.title, page.lead), ...(["admin", "enquiry"].includes(section) ? { robots: { index: false, follow: false } } : {}) };
 }
 
 export default async function OpportunityPage({ params }: Props) {
   const { section } = await params;
-  if (!Object.hasOwn(pages, section) || (section === "admin" && process.env.NEXT_PUBLIC_KAUNGA_PLATFORM !== "true")) notFound();
+  if (!Object.hasOwn(pages, section) || (["admin", "enquiry"].includes(section) && process.env.NEXT_PUBLIC_KAUNGA_PLATFORM !== "true")) notFound();
   const detail = pages[section];
+  if (section === "enquiry") {
+    return <main id="main" data-enquiry-embed className="shell section">
+      <EnquiryForm />
+    </main>;
+  }
 
   return (
     <main id="main" className="resources-site commercial-page">
@@ -183,7 +189,12 @@ export default async function OpportunityPage({ params }: Props) {
         {section === "media" && <div className="about-media commercial-media"><IntroVideos /><Slideshow /></div>}
         {section === "contact" && (
           <div className="commercial-contact">
-            <EnquiryForm compact />
+            <section aria-labelledby="contact-enquiry-title">
+              <div className="platform-heading">
+                <h2 id="contact-enquiry-title">Send an enquiry</h2>
+              </div>
+              <EnquiryForm />
+            </section>
             <aside className="commercial-contact-details" aria-label="Company contact details">
               <h2>Get in touch</h2>
               <a href={"mailto:" + email}>{email}</a>
